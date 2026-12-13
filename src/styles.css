@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #fff7fb;
+  --color-surface: #ffffff;
+  --color-ink: #2a1220;
+  --color-muted: #6d3d54;
+  --color-primary: #c2186a;
+  --color-bright: #e83888;
+  --color-blush: #fde7f2;
+  --color-line: #f3d0e2;
+  --color-paper: #fff7fb;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+}

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/about")({
 });
 
 const facts = [
-  ["Payment first", "The Mobile Money is confirmed before the order goes out."],
+  ["Payment first", "Mobile Money is confirmed before an order is prepared."],
   ["One piece at a time", "Gloss, liner, clips, bands and cream each have a price and their own page."],
   ["Mobile Money", "MTN MoMo, Telecel Cash, or AirtelTigo. The wallet is shown after you place the order."],
 ];

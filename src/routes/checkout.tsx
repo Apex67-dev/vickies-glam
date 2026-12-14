@@ -29,6 +29,7 @@ function CheckoutPage() {
   const total = subtotal;
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [note, setNote] = useState("");
   const [method, setMethod] = useState<PayMethod | "">("");
   const [payerPhone, setPayerPhone] = useState("");
@@ -60,6 +61,7 @@ function CheckoutPage() {
     const next: Record<string, string> = {};
     if (name.trim().length < 2) next.name = "Add the name for the order.";
     if (!isGhPhone(phone)) next.phone = "Use a Ghana number, like 024 000 0000.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = "Add a real email, like name@gmail.com.";
     if (!method) next.method = "Choose how you will pay.";
     if (!isGhPhone(payerPhone)) {
       next.payerPhone = "Add the Mobile Money number you will send from.";
@@ -67,7 +69,7 @@ function CheckoutPage() {
     setErrors(next);
     if (Object.keys(next).length || !method) return;
 
-    const draft: Omit<ShopOrder, "ref" | "createdAt" | "status"> = {
+    const draft: Omit<ShopOrder, "ref" | "createdAt" | "status" | "emailStatus"> = {
       lines: lines.map((line) => ({
         slug: line.slug,
         name: line.name,
@@ -77,7 +79,7 @@ function CheckoutPage() {
         note: line.note,
         image: line.image,
       })),
-      customer: { name: name.trim(), phone: prettyPhone(phone), note: note.trim() },
+      customer: { name: name.trim(), phone: prettyPhone(phone), email: email.trim(), note: note.trim() },
       fulfilment: { areaLabel: "", zone: "accra", fee: 0 },
       payment: {
         method,
@@ -100,7 +102,7 @@ function CheckoutPage() {
       <form onSubmit={submit} className="space-y-8" noValidate>
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Checkout</p>
-          <h1 className="mt-1 font-display text-5xl">Pay first.</h1>
+          <h1 className="mt-1 font-display text-5xl">Checkout</h1>
         </div>
 
         <fieldset className="space-y-3">
@@ -123,6 +125,19 @@ function CheckoutPage() {
             />
           </label>
           {errors.phone ? <p className="text-sm font-semibold text-primary">{errors.phone}</p> : null}
+          <label className="block text-sm font-semibold" htmlFor="email">
+            Email
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className={`${fieldClass} mt-1`}
+              autoComplete="email"
+              placeholder="name@gmail.com"
+            />
+          </label>
+          {errors.email ? <p className="text-sm font-semibold text-primary">{errors.email}</p> : null}
           <label className="block text-sm font-semibold" htmlFor="note">
             Note for Vickie
             <textarea id="note" value={note} maxLength={200} onChange={(event) => setNote(event.target.value)} className={`${fieldClass} mt-1 h-24 py-3`} />
@@ -130,7 +145,7 @@ function CheckoutPage() {
         </fieldset>
 
         <p className="text-sm text-muted">
-          Send the Mobile Money first. Nothing goes out until Vickie confirms the payment on her phone.
+          Pay by Mobile Money, then send the order by WhatsApp or email. Victoria confirms the payment before the order is prepared.
         </p>
 
         <fieldset>

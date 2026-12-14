@@ -25,6 +25,10 @@ function decode(encoded: string): Uint8Array {
   return bytes;
 }
 
+function toBuffer(bytes: Uint8Array): ArrayBuffer {
+  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+}
+
 function rangeOf(header: string | null, size: number): { start: number; end: number } | null {
   if (!header) return null;
   const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
@@ -65,11 +69,11 @@ export default function packedImagesMiddleware(
 
   if (!range) {
     headers["content-length"] = String(bytes.length);
-    return new Response(method === "HEAD" ? null : bytes, { headers });
+    return new Response(method === "HEAD" ? null : new Blob([toBuffer(bytes)]), { headers });
   }
 
   const slice = bytes.subarray(range.start, range.end + 1);
   headers["content-length"] = String(slice.length);
   headers["content-range"] = `bytes ${range.start}-${range.end}/${bytes.length}`;
-  return new Response(method === "HEAD" ? null : slice, { status: 206, headers });
+  return new Response(method === "HEAD" ? null : new Blob([toBuffer(slice)]), { status: 206, headers });
 }

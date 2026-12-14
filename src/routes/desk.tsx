@@ -2,14 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { cedis, prettyPhone } from "@/lib/format";
+import { publishedShop } from "@/lib/shop-public";
 import {
   defaultSettings,
   lineTitle,
   methodLabel,
   payoutFrom,
+  receiptMailto,
   useHydrated,
   useShopStore,
   type OrderStatus,
+  type EmailStatus,
   type Settings,
 } from "@/lib/shop-store";
 import { btnGhost, btnPrimary, fieldClass } from "@/components/ui";
@@ -18,6 +21,12 @@ export const Route = createFileRoute("/desk")({
   head: () => ({ meta: [{ title: "For Vickie · Vickie's Glam" }] }),
   component: DeskPage,
 });
+
+const emailStatuses: { id: EmailStatus; label: string }[] = [
+  { id: "waiting", label: "Email waiting" },
+  { id: "sent", label: "Email sent" },
+  { id: "replied", label: "Reply received" },
+];
 
 const statuses: { id: OrderStatus; label: string }[] = [
   { id: "placed", label: "Placed" },
@@ -32,6 +41,7 @@ function DeskPage() {
   const orders = useShopStore((state) => state.orders);
   const setSettings = useShopStore((state) => state.setSettings);
   const setStatus = useShopStore((state) => state.setStatus);
+  const setEmailStatus = useShopStore((state) => state.setEmailStatus);
   const [draft, setDraft] = useState<Settings>(defaultSettings);
   const [ready, setReady] = useState(false);
 
@@ -133,7 +143,8 @@ function DeskPage() {
                 <p className="font-bold tabular-nums">{cedis(order.total)}</p>
               </div>
               <p className="mt-1 text-sm text-muted">
-                {order.customer.name} · {order.customer.phone} · {methodLabel(order.payment.method)}
+                {order.customer.name} · {order.customer.phone}
+                {order.customer.email ? ` · ${order.customer.email}` : ""} · {methodLabel(order.payment.method)}
               </p>
               <ul className="mt-2 text-sm">
                 {order.lines.map((line) => (
@@ -159,6 +170,30 @@ function DeskPage() {
                     }
                   >
                     {status.label}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-4 text-sm font-semibold">Email</p>
+              <p className="mt-1 text-sm text-muted">
+                Send receipt opens your email with the receipt written in. A copy goes to {publishedShop.email}. Mark it sent after you press send.
+              </p>
+              <a className={`${btnPrimary} mt-3`} href={receiptMailto(order)}>
+                Send receipt
+              </a>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {emailStatuses.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={(order.emailStatus ?? "waiting") === item.id}
+                    onClick={() => setEmailStatus(order.ref, item.id)}
+                    className={
+                      (order.emailStatus ?? "waiting") === item.id
+                        ? "h-11 rounded-full bg-ink px-3 text-sm font-semibold text-paper"
+                        : `${btnGhost} h-11 px-3`
+                    }
+                  >
+                    {item.label}
                   </button>
                 ))}
               </div>

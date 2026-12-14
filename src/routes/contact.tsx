@@ -150,7 +150,7 @@ function ContactPage() {
             ))}
             <div>
               <dt className="font-semibold">Where</dt>
-              <dd className="text-muted">{publishedShop.location}. The order goes out after the payment is confirmed.</dd>
+              <dd className="text-muted">{publishedShop.location}. Orders are prepared after payment is confirmed.</dd>
             </div>
             <div>
               <dt className="font-semibold">Pay</dt>

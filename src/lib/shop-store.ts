@@ -27,13 +27,15 @@ export type OrderLine = {
 };
 
 export type OrderStatus = "placed" | "sent" | "received" | "done";
+export type EmailStatus = "waiting" | "sent" | "replied";
 
 export type ShopOrder = {
   ref: string;
   createdAt: string;
   status: OrderStatus;
+  emailStatus: EmailStatus;
   lines: OrderLine[];
-  customer: { name: string; phone: string; note: string };
+  customer: { name: string; phone: string; email: string; note: string };
   fulfilment: { areaLabel: string; zone: "pickup" | "accra" | "outside"; fee: number };
   payment: { method: PayMethod; payerPhone: string };
   payout: { momoNumber: string; momoName: string; whatsapp: string };
@@ -67,8 +69,9 @@ type ShopState = {
   setQty: (key: string, qty: number) => void;
   removeItem: (key: string) => void;
   clearCart: () => void;
-  placeOrder: (draft: Omit<ShopOrder, "ref" | "createdAt" | "status">) => string;
+  placeOrder: (draft: Omit<ShopOrder, "ref" | "createdAt" | "status" | "emailStatus">) => string;
   setStatus: (ref: string, status: OrderStatus) => void;
+  setEmailStatus: (ref: string, emailStatus: EmailStatus) => void;
   setSettings: (settings: Settings) => void;
 };
 
@@ -114,13 +117,23 @@ export const useShopStore = create<ShopState>()(
       clearCart: () => set({ cart: [] }),
       placeOrder: (draft) => {
         const ref = makeRef();
-        const order: ShopOrder = { ...draft, ref, createdAt: new Date().toISOString(), status: "placed" };
+        const order: ShopOrder = {
+          ...draft,
+          ref,
+          createdAt: new Date().toISOString(),
+          status: "placed",
+          emailStatus: "waiting",
+        };
         set((state) => ({ orders: [order, ...state.orders].slice(0, 40), cart: [] }));
         return ref;
       },
       setStatus: (ref, status) =>
         set((state) => ({
           orders: state.orders.map((order) => (order.ref === ref ? { ...order, status } : order)),
+        })),
+      setEmailStatus: (ref, emailStatus) =>
+        set((state) => ({
+          orders: state.orders.map((order) => (order.ref === ref ? { ...order, emailStatus } : order)),
         })),
       setSettings: (settings) => set({ settings }),
     }),
@@ -182,17 +195,77 @@ export function orderMessage(order: ShopOrder) {
     `Reference: ${order.ref}`,
     `Name: ${order.customer.name}`,
     `Phone: ${order.customer.phone}`,
+    `Email: ${order.customer.email || "not given"}`,
+    `Copy to: ${publishedShop.email}`,
     order.customer.note ? `Note: ${order.customer.note}` : "",
     "",
     lines,
     "",
     `Total: GHC ${order.total.toFixed(2)}`,
+    `Pay MoMo to ${order.payout.momoNumber || publishedShop.momoNumber}.`,
+    `Name on the wallet: ${order.payout.momoName || publishedShop.momoName}.`,
+    "Put the reference on the transfer.",
     "Nothing goes out until the payment is confirmed.",
     "",
     pay + sent,
   ]
     .filter((line) => line !== "")
     .join("\n");
+}
+
+/** The shop email. Plain text, because the mail app cannot take a designed page. */
+export function receiptSubject(order: ShopOrder) {
+  return `Your Vickie's Glam receipt ${order.ref}`;
+}
+
+export function receiptText(order: ShopOrder) {
+  const lines = order.lines
+    .map((line, index) => {
+      const note = line.note ? ` (${line.note})` : "";
+      return `${index + 1}. ${lineTitle(line)} × ${line.qty}${note} — GHC ${(line.unitPrice * line.qty).toFixed(2)}`;
+    })
+    .join("\n");
+  const wallet = order.payout.momoNumber || publishedShop.momoNumber;
+  const name = order.payout.momoName || publishedShop.momoName;
+  return [
+    `Hello ${order.customer.name},`,
+    "",
+    "Thank you for your order from Vickie's Glam Cosmetics.",
+    "Beauty at its best.",
+    "",
+    `Reference: ${order.ref}`,
+    `Phone: ${order.customer.phone}`,
+    order.customer.email ? `Email: ${order.customer.email}` : "",
+    order.customer.note ? `Note: ${order.customer.note}` : "",
+    "",
+    "Your pieces",
+    lines,
+    "",
+    `Total: GHC ${order.total.toFixed(2)}`,
+    "",
+    "How to pay",
+    `Send the total by Mobile Money to ${wallet}.`,
+    `The name on the wallet is ${name}, Vickie's Glam Cosmetics.`,
+    `Put ${order.ref} in the reference.`,
+    "The order stays until that payment is confirmed. This message never asks for a MoMo PIN.",
+    "",
+    "Victoria Kwao",
+    "Vickie's Glam Cosmetics",
+    publishedShop.location,
+    publishedShop.email,
+    publishedShop.whatsapp,
+  ]
+    .filter((line) => line !== "")
+    .join("\n");
+}
+
+export function receiptMailto(order: ShopOrder) {
+  const to = order.customer.email || publishedShop.email;
+  const params = new URLSearchParams();
+  params.set("subject", receiptSubject(order));
+  params.set("body", receiptText(order));
+  if (order.customer.email && order.customer.email !== publishedShop.email) params.set("cc", publishedShop.email);
+  return `mailto:${to}?${params.toString()}`;
 }
 
 export function methodLabel(method: PayMethod) {

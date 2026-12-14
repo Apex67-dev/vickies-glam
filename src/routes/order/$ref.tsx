@@ -3,7 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { cedis, prettyPhone, whatsappDigits } from "@/lib/format";
 import { publishedShop } from "@/lib/shop-public";
-import { lineTitle, orderMessage, useHydrated, useShopStore } from "@/lib/shop-store";
+import { lineTitle, orderMessage, receiptMailto, useHydrated, useShopStore } from "@/lib/shop-store";
 import { btnGhost, btnPrimary } from "@/components/ui";
 
 export const Route = createFileRoute("/order/$ref")({
@@ -70,6 +70,7 @@ function OrderPage() {
       <h1 className="mt-1 font-display text-5xl sm:text-6xl">{order.ref}</h1>
       <p className="mt-3 text-muted">
         {order.customer.name} · {order.customer.phone}
+        {order.customer.email ? <span className="block">{order.customer.email}</span> : null}
       </p>
 
       <section className="mt-6 rounded-3xl bg-blush p-5 sm:p-6">
@@ -104,35 +105,46 @@ function OrderPage() {
             Your reference is <span className="font-semibold">{order.ref}</span>. Message Vickie with it and she will reply with the wallet to pay {cedis(order.total)}.
           </p>
         )}
-        <div className="mt-5 flex flex-wrap gap-2">
+        <p className="mt-5 text-sm font-semibold">Send this order</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {wa ? (
+            <a className={btnPrimary} href={`https://wa.me/${wa}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">
+              WhatsApp
+            </a>
+          ) : (
+            <button type="button" className={btnPrimary} onClick={() => share()}>
+              {copied ? "Copied" : "WhatsApp"}
+            </button>
+          )}
+          <a className={btnPrimary} href={receiptMailto(order)}>
+            Email
+          </a>
           {wallet ? (
             <button type="button" className={btnGhost} onClick={() => copyText(wallet.replace(/\s/g, ""), "Number")}>
               Copy number
             </button>
           ) : null}
-          <button type="button" className={btnGhost} onClick={() => copyText(order.ref, "Reference")}>
-            Copy reference
-          </button>
-          {wa ? (
-            <a className={btnPrimary} href={`https://wa.me/${wa}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">
-              Send on WhatsApp
-            </a>
-          ) : (
-            <button type="button" className={btnPrimary} onClick={() => share()}>
-              {copied ? "Copied" : "Share the order"}
-            </button>
-          )}
         </div>
+      </section>
+
+      <section className="mt-4 rounded-3xl bg-surface p-5 ring-1 ring-line sm:p-6">
+        <p className="text-sm font-semibold uppercase tracking-widest text-primary">Confirm the payment</p>
+        <h2 className="mt-1 font-display text-3xl">I have paid</h2>
         {order.status === "placed" ? (
-          <button type="button" className={`${btnPrimary} mt-3`} onClick={() => setStatus(order.ref, "sent")}>
-            I have sent the money
-          </button>
+          <>
+            <p className="mt-3 text-sm text-muted">
+              Confirm only after your MoMo app shows {wallet || prettyPhone(publishedShop.momoNumber)} and {order.payout.momoName}. This page does not take the money. Victoria checks the alert before the order is prepared.
+            </p>
+            <button type="button" className={`${btnPrimary} mt-4`} onClick={() => setStatus(order.ref, "sent")}>
+              Confirm I have paid
+            </button>
+          </>
         ) : null}
         {order.status === "sent" ? (
-          <p className="mt-4 text-sm font-semibold">Marked as sent. The order stays here until Vickie confirms the payment.</p>
+          <p className="mt-3 text-sm font-semibold">Payment noted. Victoria will match it to the Mobile Money alert.</p>
         ) : null}
         {order.status === "received" || order.status === "done" ? (
-          <p className="mt-4 text-sm font-semibold">Payment confirmed. The order can go out.</p>
+          <p className="mt-3 text-sm font-semibold">Payment confirmed. The order can be prepared.</p>
         ) : null}
       </section>
 

@@ -8,9 +8,9 @@ import { shopLinks } from "@/lib/shop-public";
 import { btnPrimary } from "@/components/ui";
 
 const nav = [
+  { to: "/about", label: "About" },
   { to: "/shop", label: "Shop" },
   { to: "/packages", label: "Sets" },
-  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
 

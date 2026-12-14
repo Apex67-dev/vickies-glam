@@ -4,7 +4,8 @@ import { Menu, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cartCount, cartSubtotal, lineTitle, useHydrated, useShopStore } from "@/lib/shop-store";
 import { cedis } from "@/lib/format";
-import { shopLinks } from "@/lib/shop-public";
+import { shopLinks, publishedShop } from "@/lib/shop-public";
+import { imageUrl } from "@/lib/cdn";
 import { btnPrimary } from "@/components/ui";
 
 const nav = [
@@ -30,7 +31,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-5">
         <Link to="/" className="mr-auto flex items-center gap-2" aria-label="Vickie's Glam Cosmetics, home">
-          <img src="/mark.png" alt="" className="h-10 w-auto" />
+          <img src={imageUrl("/mark.png")} alt="" className="h-10 w-auto" />
           <span className="font-display text-2xl leading-none tracking-tight">Vickie's Glam</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Shop">
@@ -94,7 +95,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 md:grid-cols-[1fr_1.4fr] md:items-start">
         <div>
           <p className="font-script text-3xl text-bright">Beauty at its best.</p>
-          <p className="mt-1 text-sm text-muted">Vickie's Glam Cosmetics · Accra · Prices in GHC</p>
+          <p className="mt-1 text-sm text-muted">Vickie's Glam Cosmetics · {publishedShop.location} · Prices in GHC</p>
         </div>
         <div className="grid gap-6 sm:grid-cols-3">
           <div>

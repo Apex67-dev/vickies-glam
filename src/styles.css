@@ -14,3 +14,100 @@
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-script: "Great Vibes", cursive;
 }
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.shine-range {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+}
+
+.shine-range::-webkit-slider-runnable-track {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+.shine-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 1.35rem;
+  width: 1.35rem;
+  margin-top: -0.5rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  border: 2px solid var(--color-paper);
+}
+
+.shine-range::-moz-range-track {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+.shine-range::-moz-range-thumb {
+  height: 1.35rem;
+  width: 1.35rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  border: 2px solid var(--color-paper);
+}
+
+.lip-mask {
+  -webkit-mask-image: radial-gradient(ellipse 34% 13% at 50% 47%, #000 50%, transparent 78%);
+  mask-image: radial-gradient(ellipse 34% 13% at 50% 47%, #000 50%, transparent 78%);
+}
+
+.lip-shine {
+  background: linear-gradient(115deg, transparent 28%, #fff 48%, transparent 64%);
+  mix-blend-mode: screen;
+}

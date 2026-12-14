@@ -31,7 +31,7 @@ function AboutPage() {
           <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-muted">Vickie's Glam Cosmetics</p>
           <p className="mt-4 font-script text-4xl text-bright">Beauty at Its Best!</p>
           <p className="mt-4 max-w-lg text-lg text-muted">
-            Victoria Kwao is the owner of Vickie's Glam Cosmetics. From Accra she sells lip gloss and the little pieces that finish a look: pink and clear gloss, liner, hair bands, claw clips, hand cream, and a few sets.
+            Victoria Kwao is the owner of Vickie's Glam Cosmetics. From Accra she sells colour-changing lip gloss and the little pieces that finish a look: clear gloss, liner, hair bands, claw clips, hand cream, and a few sets.
           </p>
           <p className="mt-3 max-w-lg text-muted">
             She packs the order herself. You choose the shade, scent, or colour on the product page, then pay MoMo to 0547692549 in the name Victoria Kwao.

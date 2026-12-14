@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Order Vickie's Glam lip gloss and beauty pieces one by one. Accra. Pay with Mobile Money.",
+          "Order Vickie's Glam lip gloss and beauty pieces one by one. Madina, Ashaley Botwe. Pay with Mobile Money.",
       },
       { name: "theme-color", content: "#c2186a" },
     ],

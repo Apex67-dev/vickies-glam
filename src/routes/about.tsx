@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { btnGhost, btnPrimary } from "@/components/ui";
+import { imageUrl } from "@/lib/cdn";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -8,7 +9,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Victoria Kwao owns Vickie's Glam Cosmetics in Accra. Beauty at its best: quality, affordable luxury, and a promise that every customer feels confident.",
+          "Victoria Kwao owns Vickie's Glam Cosmetics in Madina, Ashaley Botwe. Beauty at its best: quality, affordable luxury, and a promise that every customer feels confident.",
       },
     ],
   }),
@@ -31,7 +32,7 @@ function AboutPage() {
           <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-muted">Vickie's Glam Cosmetics</p>
           <p className="mt-4 font-script text-4xl text-bright">Beauty at Its Best!</p>
           <p className="mt-4 max-w-lg text-lg text-muted">
-            Victoria Kwao is the owner of Vickie's Glam Cosmetics. From Accra she sells colour-changing lip gloss and the little pieces that finish a look: clear gloss, liner, hair bands, claw clips, hand cream, and a few sets.
+            Victoria Kwao is the owner of Vickie's Glam Cosmetics. From Madina, Ashaley Botwe she sells colour-changing lip gloss and the little pieces that finish a look: clear gloss, liner, hair bands, claw clips, hand cream, and a few sets.
           </p>
           <p className="mt-3 max-w-lg text-muted">
             She packs the order herself. You choose the shade, scent, or colour on the product page, then pay MoMo to 0547692549 in the name Victoria Kwao.
@@ -47,7 +48,7 @@ function AboutPage() {
         </div>
         <div>
           <img
-            src="/products/owner.jpg"
+            src={imageUrl("/products/owner.jpg")}
             alt="Victoria Kwao, owner of Vickie's Glam Cosmetics"
             className="aspect-[4/5] w-full rounded-3xl object-cover ring-1 ring-line"
           />
@@ -113,7 +114,7 @@ function AboutPage() {
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2">
         <div className="overflow-hidden rounded-3xl bg-ink">
           <img
-            src="/products/order-lips.jpg"
+            src={imageUrl("/products/order-lips.jpg")}
             alt="A close look at glossy lips"
             className="aspect-[3/4] w-full object-cover"
           />

@@ -84,9 +84,9 @@ export const products: Product[] = [
     price: 35,
     category: "gloss",
     kind: "single",
-    tagline: "It changes on the lip. Not a plain pink gloss.",
+    tagline: "The colour shifts to pink on the lip.",
     story:
-      "This is the pink colour-changing gloss, one tube, GHC 35.00. It is not the plain pink lipgloss. It goes on, then the colour shifts into a pink finish. The pictures are the same gloss at different moments of the change.",
+      "Pink colour changing gloss, one tube, GHC 35.00. It goes on, then the colour shifts into a pink finish. The pictures are the same gloss at different moments of the change.",
     image: "/products/look-pink.jpg",
     imageAlt: "Pink colour changing gloss on the lips",
     video: "/films/lip-combo.mp4",
@@ -291,7 +291,7 @@ export const products: Product[] = [
     kind: "set",
     tagline: "Five of her pieces, packed as one.",
     story:
-      "Pink lipgloss, a lip liner, a claw clip, a hair band and a hand cream. Bought alone they come to the same GHC 100.00 — this is simply those pieces, packed together. Every one is still sold on its own if you only want one.",
+      "Pink colour changing gloss, a lip liner, a claw clip, a hair band and a hand cream. Bought alone they come to the same GHC 100.00 — this is simply those pieces, packed together. Every one is still sold on its own if you only want one.",
     image: "/products/vickie-set.jpg",
     imageAlt: "A set with lip gloss, liner, a claw clip, a hair band and hand cream",
     includes: ["pink-lipgloss", "lip-liner", "claw-clip", "hair-band", "hand-cream"],

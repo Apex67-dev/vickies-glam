@@ -21,7 +21,39 @@ function Home() {
 
   return (
     <main id="main">
-      <section className="relative isolate min-h-[78vh] overflow-hidden">
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2 lg:py-16">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">About us</p>
+          <h1 className="mt-2 font-display text-5xl leading-none sm:text-6xl">Victoria Kwao</h1>
+          <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-muted">Vickie's Glam Cosmetics</p>
+          <p className="mt-4 font-script text-4xl text-bright">Beauty at Its Best!</p>
+          <p className="mt-4 max-w-lg text-lg text-muted">
+            Victoria Kwao owns Vickie's Glam Cosmetics in Accra. She sells colour-changing lip gloss and the little pieces that finish a look.
+          </p>
+          <p className="mt-3 max-w-lg text-muted">
+            To provide high-quality, affordable luxury beauty that enhances confidence and makes every customer feel beautiful, valued and confident.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/about" className={btnPrimary}>
+              Read about us
+            </Link>
+            <a href="#shop" className="inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-ink ring-1 ring-line">
+              Continue to the shop
+            </a>
+          </div>
+        </div>
+        <div>
+          <img
+            src="/products/owner.jpg"
+            alt="Victoria Kwao, owner of Vickie's Glam Cosmetics"
+            className="aspect-[4/5] w-full rounded-3xl object-cover ring-1 ring-line"
+          />
+          <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-muted">Owner</p>
+          <p className="font-display text-3xl">Victoria Kwao</p>
+        </div>
+      </section>
+
+      <section className="relative isolate min-h-[78vh] overflow-hidden" id="shop">
         <img
           src="/products/order-lips.jpg"
           alt=""
@@ -36,7 +68,7 @@ function Home() {
               Lip gloss, <span className="text-[#f0c56e]">sold piece by piece.</span>
             </h1>
             <p className="mt-5 max-w-md text-lg text-paper/85">
-              Pink colour-changing gloss, clear gloss, liner, and the little glam extras. The pink one changes colour on the lip. It is not a plain pink lipgloss.
+              Pink colour-changing gloss, clear gloss, liner, and the little glam extras. Order the exact piece, then pay with Mobile Money.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/shop" className={btnPrimary}>
@@ -91,9 +123,9 @@ function Home() {
 
       <section className="mx-auto max-w-6xl px-5 py-10" id="look">
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Pink colour changing gloss</p>
-        <h2 className="mt-1 font-display text-4xl sm:text-5xl">It changes colour. It is not pink lipgloss.</h2>
+        <h2 className="mt-1 font-display text-4xl sm:text-5xl">The colour shifts on the lip</h2>
         <p className="mt-3 max-w-xl text-muted">
-          The same gloss, caught as the colour shifts. This is not the plain pink tube.
+          Pink colour changing gloss, caught as the colour moves. One tube, GHC 35.
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {[

@@ -50,7 +50,7 @@ export default function packedImagesMiddleware(
   const method = (event.req.method ?? "GET").toUpperCase();
   if (method !== "GET" && method !== "HEAD") return next();
 
-  const path = event.url.pathname;
+  const path = event.url.pathname.startsWith("/cdn/") ? event.url.pathname.slice(4) : event.url.pathname;
   const encoded = packedMedia[path];
   const type = mediaType(path);
   if (!encoded || !type) return next();
@@ -60,7 +60,7 @@ export default function packedImagesMiddleware(
   const headers: Record<string, string> = {
     "content-type": type,
     "accept-ranges": "bytes",
-    "cache-control": "public, max-age=86400",
+    "cache-control": type === "video/mp4" ? "public, max-age=86400" : "public, max-age=31536000, immutable",
   };
 
   if (!range) {

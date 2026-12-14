@@ -2,7 +2,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Minus, Plus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { GlossStudio } from "@/components/gloss-studio";
 import { ProductCard } from "@/components/product-card";
 import { btnGhost, btnPrimary, fieldClass } from "@/components/ui";
 import { getProduct, resolvePrice, categoryLabel, type Product } from "@/lib/catalog";
@@ -243,9 +242,19 @@ function ProductView({ product }: { product: Product }) {
         </div>
       </div>
 
-      {product.category === "gloss" && product.kind === "single" ? (
+      {product.slug === "pink-lipgloss" ? (
         <section className="mt-12">
-          <GlossStudio locked={product.slug === "clear-lipgloss" ? "clear" : "pink"} />
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">The colour change</p>
+          <h2 className="mt-1 font-display text-4xl">Same gloss, different moments</h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {[
+              ["/products/look-pink.jpg", "Turning pink"],
+              ["/products/look-magenta.jpg", "Brighter pink"],
+              ["/products/look-berry.jpg", "Deeper berry"],
+            ].map(([src, alt]) => (
+              <img key={src} src={src} alt={alt} className="aspect-[4/3] w-full rounded-3xl object-cover" />
+            ))}
+          </div>
         </section>
       ) : null}
 

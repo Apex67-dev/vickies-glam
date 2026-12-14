@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { FilmReel } from "@/components/film-reel";
-import { GlossStudio } from "@/components/gloss-studio";
 import { ProductCard } from "@/components/product-card";
 import { btnPrimary } from "@/components/ui";
 import { publishedShop } from "@/lib/shop-public";
@@ -37,18 +36,14 @@ function Home() {
               Lip gloss, <span className="text-[#f0c56e]">sold piece by piece.</span>
             </h1>
             <p className="mt-5 max-w-md text-lg text-paper/85">
-              Pink gloss, clear gloss, liner, and the little glam extras from the price list. Order the exact piece, then pay with Mobile Money.
+              Pink colour-changing gloss, clear gloss, liner, and the little glam extras. The pink one changes colour on the lip. It is not a plain pink lipgloss.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/shop" className={btnPrimary}>
                 Shop the pieces
               </Link>
-              <Link
-                to="/"
-                hash="gloss"
-                className="inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-paper ring-1 ring-paper/50 hover:bg-paper/10"
-              >
-                Try the gloss
+              <Link to="/p/$slug" params={{ slug: "pink-lipgloss" }} className="inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-paper ring-1 ring-paper/50 hover:bg-paper/10">
+                Colour changing gloss
               </Link>
             </div>
           </div>
@@ -94,8 +89,25 @@ function Home() {
 
       <FilmReel />
 
-      <section className="mx-auto max-w-6xl px-5 py-10" id="gloss">
-        <GlossStudio />
+      <section className="mx-auto max-w-6xl px-5 py-10" id="look">
+        <p className="text-xs font-semibold uppercase tracking-widest text-primary">Pink colour changing gloss</p>
+        <h2 className="mt-1 font-display text-4xl sm:text-5xl">It changes colour. It is not pink lipgloss.</h2>
+        <p className="mt-3 max-w-xl text-muted">
+          The same gloss, caught as the colour shifts. This is not the plain pink tube.
+        </p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          {[
+            ["/products/look-vickie.jpg", "Victoria Kwao wearing the colour changing gloss"],
+            ["/products/look-pink.jpg", "The gloss turning pink"],
+            ["/products/look-magenta.jpg", "A brighter pink moment"],
+            ["/products/look-berry.jpg", "A deeper berry moment"],
+          ].map(([src, alt]) => (
+            <img key={src} src={src} alt={alt} className="aspect-[4/3] w-full rounded-3xl object-cover" />
+          ))}
+        </div>
+        <Link to="/p/$slug" params={{ slug: "pink-lipgloss" }} className={`${btnPrimary} mt-5`}>
+          Order the colour changing gloss
+        </Link>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-8 px-5 py-8 lg:grid-cols-2">

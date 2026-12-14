@@ -12,7 +12,7 @@ export const categories = [
   {
     id: "gloss",
     label: "Lip gloss",
-    blurb: "Pink and clear, one tube at a time.",
+    blurb: "Colour-changing pink, clear, and the rest, one tube at a time.",
   },
   {
     id: "liner",
@@ -80,16 +80,17 @@ export const glossReasons = [
 export const products: Product[] = [
   {
     slug: "pink-lipgloss",
-    name: "Pink lipgloss",
+    name: "Pink colour changing gloss",
     price: 35,
     category: "gloss",
     kind: "single",
-    tagline: "The signature pink, sold on its own.",
+    tagline: "It changes on the lip. Not a plain pink gloss.",
     story:
-      "This is the pink gloss from the price list — one tube, GHC 35.00, not bundled unless you want it that way. It helps hydrate and protect your lips, gives them a fuller look, keeps them moisturised, and smells sweet.",
-    image: "/products/pink-gloss.jpg",
-    imageAlt: "Pink lip gloss tube with its applicator and a gloss swipe",
-    notePrompt: "Want it softer or deeper? Tell Vickie.",
+      "This is the pink colour-changing gloss, one tube, GHC 35.00. It is not the plain pink lipgloss. It goes on, then the colour shifts into a pink finish. The pictures are the same gloss at different moments of the change.",
+    image: "/products/look-pink.jpg",
+    imageAlt: "Pink colour changing gloss on the lips",
+    video: "/films/lip-combo.mp4",
+    notePrompt: "Tell Vickie if you want it with liner.",
     related: ["clear-lipgloss", "lip-liner", "lipgloss-set"],
   },
   {

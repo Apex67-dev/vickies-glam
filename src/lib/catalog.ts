@@ -1,3 +1,5 @@
+import { imageUrl } from "@/lib/cdn";
+
 export type Variant = {
   id: string;
   name: string;
@@ -346,6 +348,8 @@ export const products: Product[] = [
   },
 ];
 
+for (const product of products) product.image = imageUrl(product.image);
+
 export function getProduct(slug: string) {
   return products.find((product) => product.slug === slug);
 }
@@ -400,7 +404,7 @@ export function countIn(id: Category) {
 }
 
 export function categoryImage(id: Category) {
-  return products.find((product) => product.category === id)?.image ?? "/products/hero.jpg";
+  return products.find((product) => product.category === id)?.image ?? imageUrl("/products/hero.jpg");
 }
 
 export function filterProducts(cat: Category | "all", sort: SortId) {
@@ -415,13 +419,14 @@ export function filterProducts(cat: Category | "all", sort: SortId) {
 }
 
 export const areas = [
-  { id: "pickup", label: "I'll pick it up in Accra", zone: "pickup" },
+  { id: "pickup", label: "I'll pick it up in Madina, Ashaley Botwe", zone: "pickup" },
   { id: "osu", label: "Osu", zone: "accra" },
   { id: "cantonments", label: "Cantonments", zone: "accra" },
   { id: "labone", label: "Labone", zone: "accra" },
   { id: "airport", label: "Airport Residential", zone: "accra" },
   { id: "east-legon", label: "East Legon", zone: "accra" },
   { id: "madina", label: "Madina", zone: "accra" },
+  { id: "ashaley-botwe", label: "Ashaley Botwe", zone: "accra" },
   { id: "tema", label: "Tema", zone: "accra" },
   { id: "spintex", label: "Spintex", zone: "accra" },
   { id: "kasoa", label: "Kasoa", zone: "accra" },

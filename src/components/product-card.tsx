@@ -33,7 +33,7 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-3xl bg-surface ring-1 ring-line">
+    <article className="flex flex-col overflow-hidden rounded-3xl bg-surface shadow-[0_1px_0_rgba(36,16,24,0.04)] ring-1 ring-line">
       <Link to="/p/$slug" params={{ slug: product.slug }} className="relative block overflow-hidden bg-blush">
         <img
           src={product.image}
@@ -53,9 +53,9 @@ export function ProductCard({ product }: { product: Product }) {
           />
         ) : null}
       </Link>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-xs font-semibold uppercase tracking-widest text-primary">{categoryLabel(product.category)}</p>
-        <Link to="/p/$slug" params={{ slug: product.slug }} className="font-display text-2xl leading-tight text-ink">
+      <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">{categoryLabel(product.category)}</p>
+        <Link to="/p/$slug" params={{ slug: product.slug }} className="font-display text-xl leading-tight text-ink sm:text-2xl">
           {product.name}
         </Link>
         {variants.length ? (
@@ -115,7 +115,7 @@ export function ProductCard({ product }: { product: Product }) {
           <p className="text-sm font-bold tabular-nums text-ink">
             {variant ? cedis(price) : formatProductPrice(product)}
           </p>
-          <button type="button" className={btnSmall} onClick={add}>
+          <button type="button" className={`${btnSmall} shrink-0`} onClick={add}>
             {added ? "Added" : "Add"}
           </button>
         </div>

@@ -28,11 +28,14 @@ export function SiteHeader() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-5">
-        <Link to="/" className="mr-auto flex items-center gap-2" aria-label="Vickie's Glam Cosmetics, home">
-          <img src={imageUrl("/mark.png")} alt="" className="h-10 w-auto" />
-          <span className="font-display text-2xl leading-none tracking-tight">Vickie's Glam</span>
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center gap-4 px-4 sm:px-5">
+        <Link to="/" className="mr-auto flex items-center gap-3" aria-label="Vickie's Glam Cosmetics, home">
+          <img src={imageUrl("/mark.png")} alt="" className="h-11 w-auto" />
+          <span className="flex flex-col">
+            <span className="font-display text-[1.7rem] leading-none tracking-tight">Vickie's Glam</span>
+            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-muted">Cosmetics</span>
+          </span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Shop">
           {nav.map((item) => {
@@ -94,8 +97,9 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-line">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 md:grid-cols-[1fr_1.4fr] md:items-start">
         <div>
-          <p className="font-script text-3xl text-bright">Beauty at its best.</p>
-          <p className="mt-1 text-sm text-muted">Vickie's Glam Cosmetics · {publishedShop.location} · Prices in GHC</p>
+          <p className="font-display text-4xl leading-none">Vickie's Glam</p>
+          <p className="mt-2 text-sm text-muted">Cosmetics · {publishedShop.location}</p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">Beauty at Its Best. Lip gloss and finishing pieces, priced in Ghana cedis.</p>
         </div>
         <div className="grid gap-6 sm:grid-cols-3">
           <div>
@@ -141,6 +145,11 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
+      </div>
+      <div className="border-t border-line">
+        <p className="mx-auto max-w-6xl px-5 py-4 text-xs tracking-wide text-muted">
+          © {new Date().getFullYear()} Vickie's Glam Cosmetics. {publishedShop.location}.
+        </p>
       </div>
     </footer>
   );

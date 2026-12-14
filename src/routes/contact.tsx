@@ -123,12 +123,12 @@ function ContactPage() {
         </form>
       </div>
 
-      <aside className="space-y-4">
-        <div className="overflow-hidden rounded-3xl bg-blush">
+      <aside className="space-y-4 lg:self-start">
+        <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-line">
           <img
             src="/products/glow-up.jpg?v=thank-you"
             alt="Thank you for your purchase from Vickie's Glam Cosmetics"
-            className="w-full bg-white object-contain"
+            className="w-full object-contain"
           />
         </div>
         <div className="rounded-3xl bg-surface p-5 ring-1 ring-line">

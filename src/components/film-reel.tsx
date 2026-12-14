@@ -22,7 +22,7 @@ export function FilmReel() {
         <div className="overflow-hidden rounded-3xl bg-ink">
           <video
             key={active.video}
-            className="aspect-[9/16] max-h-[36rem] w-full object-cover"
+            className="aspect-video w-full object-cover sm:aspect-[9/16] sm:max-h-[36rem]"
             controls
             playsInline
             preload="metadata"

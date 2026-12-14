@@ -16,7 +16,7 @@ export const Route = createRootRoute({
         content:
           "Order Vickie's Glam lip gloss and beauty pieces one by one. Madina, Ashaley Botwe. Pay with Mobile Money.",
       },
-      { name: "theme-color", content: "#c2186a" },
+      { name: "theme-color", content: "#9a234f" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

@@ -160,8 +160,8 @@ export function payoutFrom(settings: Settings) {
     momoName: (settings.momoName.trim() && settings.momoName.trim() !== "Vickie's Glam"
       ? settings.momoName.trim()
       : publishedShop.momoName),
-    accraFee: Number.isFinite(settings.accraFee) && settings.accraFee >= 0 ? settings.accraFee : 0,
-    outsideFee: Number.isFinite(settings.outsideFee) && settings.outsideFee >= 0 ? settings.outsideFee : 0,
+    accraFee: settings.accraFee > 0 ? settings.accraFee : publishedShop.accraFee,
+    outsideFee: settings.outsideFee > 0 ? settings.outsideFee : publishedShop.outsideFee,
   };
 }
 
@@ -172,12 +172,9 @@ export function orderMessage(order: ShopOrder) {
       return `${index + 1}. ${lineTitle(line)} × ${line.qty}${note} — GHC ${(line.unitPrice * line.qty).toFixed(2)}`;
     })
     .join("\n");
-  const pay =
-    order.payment.method === "collection"
-      ? "I will pay when the order is handed over."
-      : order.payment.payerPhone
-        ? `I am paying by ${methodLabel(order.payment.method)} from ${order.payment.payerPhone}.`
-        : `I am paying by ${methodLabel(order.payment.method)}.`;
+  const pay = order.payment.payerPhone
+    ? `I am paying by ${methodLabel(order.payment.method)} from ${order.payment.payerPhone}.`
+    : `I am paying by ${methodLabel(order.payment.method)}.`;
   const sent = order.status === "sent" || order.status === "received" || order.status === "done" ? "\nI have sent the money. Please confirm." : "";
   return [
     "Hello Vickie's Glam, I just ordered.",
@@ -185,14 +182,12 @@ export function orderMessage(order: ShopOrder) {
     `Reference: ${order.ref}`,
     `Name: ${order.customer.name}`,
     `Phone: ${order.customer.phone}`,
-    `Delivery: ${order.fulfilment.areaLabel}`,
     order.customer.note ? `Note: ${order.customer.note}` : "",
     "",
     lines,
     "",
-    `Subtotal: GHC ${order.subtotal.toFixed(2)}`,
-    `Delivery: GHC ${order.fulfilment.fee.toFixed(2)}`,
     `Total: GHC ${order.total.toFixed(2)}`,
+    "Nothing goes out until the payment is confirmed.",
     "",
     pay + sent,
   ]
@@ -204,5 +199,5 @@ export function methodLabel(method: PayMethod) {
   if (method === "mtn") return "MTN MoMo";
   if (method === "telecel") return "Telecel Cash";
   if (method === "at") return "AirtelTigo Money";
-  return "cash on handover";
+  return "Mobile Money";
 }

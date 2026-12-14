@@ -109,30 +109,6 @@ function DeskPage() {
             placeholder="024 000 0000"
           />
         </label>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="block text-sm font-semibold" htmlFor="accra">
-            Accra delivery, GHC
-            <input
-              id="accra"
-              type="number"
-              min={0}
-              value={draft.accraFee}
-              onChange={(event) => setDraft({ ...draft, accraFee: Number(event.target.value) })}
-              className={`${fieldClass} mt-1`}
-            />
-          </label>
-          <label className="block text-sm font-semibold" htmlFor="outside">
-            Outside Accra, GHC
-            <input
-              id="outside"
-              type="number"
-              min={0}
-              value={draft.outsideFee}
-              onChange={(event) => setDraft({ ...draft, outsideFee: Number(event.target.value) })}
-              className={`${fieldClass} mt-1`}
-            />
-          </label>
-        </div>
         <p className="text-sm text-muted">
           {preview.momoNumber
             ? `Customers on this phone will be told to pay ${prettyPhone(preview.momoNumber)} (${preview.momoName}).`

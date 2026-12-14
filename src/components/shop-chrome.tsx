@@ -237,7 +237,7 @@ export function CartDrawer() {
                     Checkout · {cedis(total)}
                   </Link>
                 </Dialog.Close>
-                <p className="mt-2 text-center text-xs text-muted">Delivery is added on the next step.</p>
+                <p className="mt-2 text-center text-xs text-muted">The order goes out only after the payment is confirmed.</p>
               </div>
             </>
           )}

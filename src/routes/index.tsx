@@ -207,8 +207,8 @@ function Home() {
         <ol className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
             ["1", "Pick each piece", "Shade, scent and colour are chosen on that product's own page."],
-            ["2", "Leave your name and number", "Say if you will pick up in Accra or want it delivered."],
-            ["3", "Pay MoMo", `Send the total to ${prettyPhone(publishedShop.momoNumber)}. The name on the wallet is Victoria Kwao.`],
+            ["2", "Pay MoMo", `Send the total to ${prettyPhone(publishedShop.momoNumber)}. The name on the wallet is Victoria Kwao.`],
+            ["3", "Then it goes out", "The order stays until Vickie confirms the payment."],
           ].map(([step, title, body]) => (
             <li key={step} className="rounded-3xl bg-surface p-5 ring-1 ring-line">
               <p className="font-display text-3xl text-bright">{step}</p>

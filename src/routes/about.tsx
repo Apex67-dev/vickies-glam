@@ -17,9 +17,9 @@ export const Route = createFileRoute("/about")({
 });
 
 const facts = [
-  ["Accra", "Pickup in town, or delivery across Greater Accra. The fee is shown before you pay."],
+  ["Payment first", "The Mobile Money is confirmed before the order goes out."],
   ["One piece at a time", "Gloss, liner, clips, bands and cream each have a price and their own page."],
-  ["Mobile Money", "MTN MoMo, Telecel Cash, AirtelTigo, or pay when the order is handed over."],
+  ["Mobile Money", "MTN MoMo, Telecel Cash, or AirtelTigo. The wallet is shown after you place the order."],
 ];
 
 function AboutPage() {
@@ -125,7 +125,7 @@ function AboutPage() {
           <ol className="mt-5 space-y-4">
             {[
               ["Add the exact piece", "Open a product, pick the shade or scent, and put only that in the bag."],
-              ["Leave a name and number", "Say if you will pick up in Accra or want it delivered."],
+              ["Leave a name and number", "Pay first. The order goes out only after the payment is confirmed."],
               ["Pay MoMo", "Send the total to 0547692549. The name is Victoria Kwao, Vickie's Glam Cosmetics."],
             ].map(([title, body], index) => (
               <li key={title} className="flex gap-4">

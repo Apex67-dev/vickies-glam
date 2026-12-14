@@ -150,11 +150,11 @@ function ContactPage() {
             ))}
             <div>
               <dt className="font-semibold">Where</dt>
-              <dd className="text-muted">{publishedShop.location}. Pickup there, or delivery across Greater Accra.</dd>
+              <dd className="text-muted">{publishedShop.location}. The order goes out after the payment is confirmed.</dd>
             </div>
             <div>
               <dt className="font-semibold">Pay</dt>
-              <dd className="text-muted">Pay MoMo to 0547692549, name Victoria Kwao, or in person when it is handed over.</dd>
+              <dd className="text-muted">Pay MoMo to 0547692549, name Victoria Kwao.</dd>
             </div>
             <div>
               <dt className="font-semibold">Orders</dt>

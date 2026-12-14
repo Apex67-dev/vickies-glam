@@ -41,7 +41,6 @@ function OrderPage() {
   const message = orderMessage(order);
   const wallet = order.payout.momoNumber ? prettyPhone(order.payout.momoNumber) : "";
   const wa = whatsappDigits(order.payout.whatsapp);
-  const prepaid = order.payment.method !== "collection";
 
   async function copyText(value: string, label: string) {
     try {
@@ -71,45 +70,38 @@ function OrderPage() {
       <h1 className="mt-1 font-display text-5xl sm:text-6xl">{order.ref}</h1>
       <p className="mt-3 text-muted">
         {order.customer.name} · {order.customer.phone}
-        <span className="block">{order.fulfilment.areaLabel}</span>
       </p>
 
       <section className="mt-6 rounded-3xl bg-blush p-5 sm:p-6">
         <p className="text-sm font-semibold uppercase tracking-widest text-primary">Pay MoMo</p>
         <p className="mt-1 font-display text-5xl tabular-nums">{cedis(order.total)}</p>
-        {prepaid ? (
-          wallet ? (
-            <div className="mt-4 space-y-2 text-sm">
-              <p>
-                Send <span className="font-semibold">{cedis(order.total)}</span> to Victoria Kwao, Vickie's Glam Cosmetics.
-              </p>
-              <p className="font-display text-4xl text-ink">{wallet}</p>
-              <p>
-                Name on the wallet: <span className="font-semibold">{order.payout.momoName}</span>
-              </p>
-              <p>
-                Put <span className="font-semibold">{order.ref}</span> in the reference so she can match the alert.
-              </p>
-              <p>
-                This page never asks for your MoMo PIN. Approve the payment only in your MoMo app. The name on the prompt must be {order.payout.momoName}, and the number must be {wallet}.
-              </p>
-              <p>
-                Then email the reference to{" "}
-                <a className="font-semibold text-primary" href={`mailto:${publishedShop.email}?subject=${encodeURIComponent(`MoMo ${order.ref}`)}`}>
-                  {publishedShop.email}
-                </a>
-                .
-              </p>
-              {order.payment.payerPhone ? <p>Paying from {order.payment.payerPhone}.</p> : null}
-            </div>
-          ) : (
-            <p className="mt-4 text-sm">
-              Your reference is <span className="font-semibold">{order.ref}</span>. Message Vickie with it and she will reply with the wallet to pay {cedis(order.total)}.
+        {wallet ? (
+          <div className="mt-4 space-y-2 text-sm">
+            <p>
+              Send <span className="font-semibold">{cedis(order.total)}</span> to Victoria Kwao, Vickie's Glam Cosmetics.
             </p>
-          )
+            <p className="font-display text-4xl text-ink">{wallet}</p>
+            <p>
+              Name on the wallet: <span className="font-semibold">{order.payout.momoName}</span>
+            </p>
+            <p>
+              Put <span className="font-semibold">{order.ref}</span> in the reference so she can match the alert.
+            </p>
+            <p>
+              This page never asks for your MoMo PIN. Approve the payment only in your MoMo app. The name on the prompt must be {order.payout.momoName}, and the number must be {wallet}.
+            </p>
+            <p>
+              Then email the reference to{" "}
+              <a className="font-semibold text-primary" href={`mailto:${publishedShop.email}?subject=${encodeURIComponent(`MoMo ${order.ref}`)}`}>
+                {publishedShop.email}
+              </a>
+              .
+            </p>
+            {order.payment.payerPhone ? <p>Paying from {order.payment.payerPhone}.</p> : null}
+          </div>
         ) : (
           <p className="mt-4 text-sm">
-            Pay <span className="font-semibold">{cedis(order.total)}</span> when the order is handed over. No transfer yet.
+            Your reference is <span className="font-semibold">{order.ref}</span>. Message Vickie with it and she will reply with the wallet to pay {cedis(order.total)}.
           </p>
         )}
         <div className="mt-5 flex flex-wrap gap-2">
@@ -131,14 +123,16 @@ function OrderPage() {
             </button>
           )}
         </div>
-        {prepaid && order.status === "placed" ? (
+        {order.status === "placed" ? (
           <button type="button" className={`${btnPrimary} mt-3`} onClick={() => setStatus(order.ref, "sent")}>
             I have sent the money
           </button>
         ) : null}
-        {order.status === "sent" ? <p className="mt-4 text-sm font-semibold">Marked as sent. Vickie confirms when it lands.</p> : null}
+        {order.status === "sent" ? (
+          <p className="mt-4 text-sm font-semibold">Marked as sent. The order stays here until Vickie confirms the payment.</p>
+        ) : null}
         {order.status === "received" || order.status === "done" ? (
-          <p className="mt-4 text-sm font-semibold">Vickie has marked this payment as received.</p>
+          <p className="mt-4 text-sm font-semibold">Payment confirmed. The order can go out.</p>
         ) : null}
       </section>
 
@@ -158,7 +152,7 @@ function OrderPage() {
           ))}
         </ul>
         <p className="mt-2 text-sm text-muted">
-          Subtotal {cedis(order.subtotal)} · Delivery {cedis(order.fulfilment.fee)}
+          You pay {cedis(order.total)}. The order stays until the payment is confirmed.
         </p>
       </section>
 

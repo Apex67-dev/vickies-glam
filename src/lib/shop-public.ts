@@ -9,6 +9,8 @@ export const publishedShop = {
   snapchat: "vickie.xxxx",
   email: "vickiesglam25@gmail.com",
   location: "Madina, Ashaley Botwe",
+  accraFee: 20,
+  outsideFee: 45,
 };
 
 export type ShopLink = {

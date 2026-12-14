@@ -4,6 +4,7 @@ import { FilmReel } from "@/components/film-reel";
 import { ProductCard } from "@/components/product-card";
 import { btnPrimary } from "@/components/ui";
 import { publishedShop } from "@/lib/shop-public";
+import { imageUrl } from "@/lib/cdn";
 import { prettyPhone } from "@/lib/format";
 import { categories, glossReasons, listSets, listSingles, type Category } from "@/lib/catalog";
 
@@ -28,7 +29,7 @@ function Home() {
           <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-muted">Vickie's Glam Cosmetics</p>
           <p className="mt-4 font-script text-4xl text-bright">Beauty at Its Best!</p>
           <p className="mt-4 max-w-lg text-lg text-muted">
-            Victoria Kwao owns Vickie's Glam Cosmetics in Accra. She sells colour-changing lip gloss and the little pieces that finish a look.
+            Victoria Kwao owns Vickie's Glam Cosmetics in Madina, Ashaley Botwe. She sells colour-changing lip gloss and the little pieces that finish a look.
           </p>
           <p className="mt-3 max-w-lg text-muted">
             To provide high-quality, affordable luxury beauty that enhances confidence and makes every customer feel beautiful, valued and confident.
@@ -44,7 +45,7 @@ function Home() {
         </div>
         <div>
           <img
-            src="/products/owner.jpg"
+            src={imageUrl("/products/owner.jpg")}
             alt="Victoria Kwao, owner of Vickie's Glam Cosmetics"
             className="aspect-[4/5] w-full rounded-3xl object-cover ring-1 ring-line"
           />
@@ -55,7 +56,7 @@ function Home() {
 
       <section className="relative isolate min-h-[78vh] overflow-hidden" id="shop">
         <img
-          src="/products/order-lips.jpg"
+          src={imageUrl("/products/order-lips.jpg")}
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
         />
@@ -134,7 +135,7 @@ function Home() {
             ["/products/look-magenta.jpg", "A brighter pink moment"],
             ["/products/look-berry.jpg", "A deeper berry moment"],
           ].map(([src, alt]) => (
-            <img key={src} src={src} alt={alt} className="aspect-[4/3] w-full rounded-3xl object-cover" />
+            <img key={src} src={imageUrl(src)} alt={alt} className="aspect-[4/3] w-full rounded-3xl object-cover" />
           ))}
         </div>
         <Link to="/p/$slug" params={{ slug: "pink-lipgloss" }} className={`${btnPrimary} mt-5`}>
@@ -175,7 +176,7 @@ function Home() {
             controls
             playsInline
             preload="metadata"
-            poster="/products/lips.jpg"
+            poster={imageUrl("/products/lips.jpg")}
           >
             <source src="/why-gloss.mp4" type="video/mp4" />
           </video>

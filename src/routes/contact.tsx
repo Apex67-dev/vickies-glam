@@ -125,7 +125,7 @@ function ContactPage() {
 
       <aside className="space-y-4">
         <div className="overflow-hidden rounded-3xl bg-blush">
-          <img src="/products/glow-up.jpg" alt="Glow up" className="aspect-square w-full object-cover" />
+          <img src="/products/glow-up.jpg" alt="Thank you for your purchase from Vickie's Glam Cosmetics" className="w-full bg-white object-contain" />
         </div>
         <div className="rounded-3xl bg-surface p-5 ring-1 ring-line">
           <dl className="space-y-3 text-sm">

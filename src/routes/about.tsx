@@ -4,11 +4,11 @@ import { btnGhost, btnPrimary } from "@/components/ui";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About us · Vickie's Glam" },
+      { title: "About us \u00b7 Vickie's Glam" },
       {
         name: "description",
         content:
-          "Vickie owns Vickie's Glam Cosmetics in Accra. She sells lip gloss and small glam pieces one by one, and checks every Mobile Money payment herself.",
+          "Victoria Kwao owns Vickie's Glam Cosmetics in Accra. Beauty at its best: quality, affordable luxury, and a promise that every customer feels confident.",
       },
     ],
   }),
@@ -27,13 +27,14 @@ function AboutPage() {
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2 lg:py-16">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">About us</p>
-          <h1 className="mt-2 font-display text-5xl leading-none sm:text-6xl">Vickie, and the shop she runs.</h1>
-          <p className="mt-4 font-script text-4xl text-bright">Beauty at its best.</p>
+          <h1 className="mt-2 font-display text-5xl leading-none sm:text-6xl">Victoria Kwao</h1>
+          <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-muted">Vickie's Glam Cosmetics</p>
+          <p className="mt-4 font-script text-4xl text-bright">Beauty at Its Best!</p>
           <p className="mt-4 max-w-lg text-lg text-muted">
-            Vickie is the owner of Vickie's Glam Cosmetics. From Accra she sells lip gloss and the little pieces that finish a look: pink and clear gloss, liner, hair bands, claw clips, hand cream, and a few sets.
+            Victoria Kwao is the owner of Vickie's Glam Cosmetics. From Accra she sells lip gloss and the little pieces that finish a look: pink and clear gloss, liner, hair bands, claw clips, hand cream, and a few sets.
           </p>
           <p className="mt-3 max-w-lg text-muted">
-            She packs the order herself. You choose the shade, scent, or colour on the product page, then pay by Mobile Money. She matches the alert on her phone before anything leaves.
+            She packs the order herself. You choose the shade, scent, or colour on the product page, then pay MoMo to 0547692549 in the name Victoria Kwao.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/shop" className={btnPrimary}>
@@ -47,12 +48,57 @@ function AboutPage() {
         <div>
           <img
             src="/products/owner.jpg"
-            alt="Vickie, owner of Vickie's Glam Cosmetics"
+            alt="Victoria Kwao, owner of Vickie's Glam Cosmetics"
             className="aspect-[4/5] w-full rounded-3xl object-cover ring-1 ring-line"
           />
           <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-muted">Owner</p>
-          <p className="font-display text-3xl">Vickie</p>
+          <p className="font-display text-3xl">Victoria Kwao</p>
         </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-4 px-5 pb-4 lg:grid-cols-2">
+        <article className="rounded-3xl bg-surface p-6 ring-1 ring-line">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Our mission</p>
+          <h2 className="mt-2 font-display text-4xl">Our Mission</h2>
+          <p className="mt-3 text-muted">
+            To provide high-quality, affordable luxury beauty products and accessories that enhance confidence, celebrate individuality and make beauty accessible to everyone. We are committed to delivering exceptional products and customer experiences while making every customer feel beautiful, valued and confident.
+          </p>
+        </article>
+        <article className="rounded-3xl bg-surface p-6 ring-1 ring-line">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Our vision</p>
+          <h2 className="mt-2 font-display text-4xl">Our Vision</h2>
+          <p className="mt-3 text-muted">
+            To become one of Ghana's leading and most trusted beauty brands, recognised for quality, innovation, affordability and exceptional customer satisfaction, while expanding our reach to international markets and building a global community of beauty lovers.
+          </p>
+        </article>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-6">
+        <article className="rounded-3xl bg-blush p-6">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Our brand promise</p>
+          <h2 className="mt-2 font-display text-4xl">Beauty at Its Best!</h2>
+          <p className="mt-3 max-w-3xl text-muted">
+            At Vickie's Glam Cosmetics, we believe beauty should be accessible, enjoyable and confidence-boosting. Every product is an opportunity to help you express yourself, embrace your beauty and glow effortlessly.
+          </p>
+        </article>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-6">
+        <h2 className="font-display text-4xl">Our Core Values</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ["Quality", "We prioritise quality in every product we offer."],
+            ["Affordability", "Luxury and beauty should be accessible."],
+            ["Customer Satisfaction", "Our customers are at the heart of everything we do."],
+            ["Innovation", "We continuously seek new ways to improve and serve our customers."],
+            ["Integrity", "We believe in honesty, trust and excellent service."],
+          ].map(([title, body]) => (
+            <li key={title} className="rounded-3xl bg-surface p-5 ring-1 ring-line">
+              <p className="font-semibold">{title}</p>
+              <p className="mt-1 text-sm text-muted">{body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-4 px-5 pb-6 sm:grid-cols-3">
@@ -79,7 +125,7 @@ function AboutPage() {
             {[
               ["Add the exact piece", "Open a product, pick the shade or scent, and put only that in the bag."],
               ["Leave a name and number", "Say if you will pick up in Accra or want it delivered."],
-              ["Send the total", "You get a reference. Vickie matches it to the alert on her phone."],
+              ["Pay MoMo", "Send the total to 0547692549. The name is Victoria Kwao, Vickie's Glam Cosmetics."],
             ].map(([title, body], index) => (
               <li key={title} className="flex gap-4">
                 <span className="font-display text-3xl text-bright">{index + 1}</span>

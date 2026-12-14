@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { ProductCard } from "@/components/product-card";
 import { btnGhost, btnPrimary, fieldClass } from "@/components/ui";
 import { getProduct, resolvePrice, categoryLabel, type Product } from "@/lib/catalog";
+import { imageUrl } from "@/lib/cdn";
 import { cedis } from "@/lib/format";
 import { useShopStore } from "@/lib/shop-store";
 
@@ -78,12 +79,12 @@ function ProductView({ product }: { product: Product }) {
         <span aria-hidden> · </span>
         {product.name}
       </p>
-      <div className="mt-4 grid items-start gap-8 lg:grid-cols-2">
+      <div className="mt-4 grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
         {product.video ? (
-          <div className="overflow-hidden rounded-3xl bg-ink">
+          <div className="order-2 overflow-hidden rounded-3xl bg-ink lg:order-1">
             <video
               key={product.video}
-              className="aspect-[9/16] max-h-[40rem] w-full bg-ink object-cover"
+              className="aspect-video max-h-80 w-full bg-ink object-cover sm:aspect-[9/16] sm:max-h-[40rem]"
               controls
               playsInline
               preload="metadata"
@@ -99,7 +100,7 @@ function ProductView({ product }: { product: Product }) {
             ) : null}
           </div>
         ) : (
-          <div className="relative overflow-hidden rounded-3xl bg-blush">
+          <div className="relative order-2 overflow-hidden rounded-3xl bg-blush lg:order-1">
             <img src={product.image} alt={product.imageAlt} className="aspect-square w-full object-cover" />
             {variant?.swatch ? (
               <div
@@ -114,7 +115,7 @@ function ProductView({ product }: { product: Product }) {
             ) : null}
           </div>
         )}
-        <div>
+        <div className="order-1 lg:order-2">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">
             {product.kind === "single" ? "Individual piece" : "Package"}
           </p>
@@ -252,7 +253,7 @@ function ProductView({ product }: { product: Product }) {
               ["/products/look-magenta.jpg", "Brighter pink"],
               ["/products/look-berry.jpg", "Deeper berry"],
             ].map(([src, alt]) => (
-              <img key={src} src={src} alt={alt} className="aspect-[4/3] w-full rounded-3xl object-cover" />
+              <img key={src} src={imageUrl(src)} alt={alt} className="aspect-[4/3] w-full rounded-3xl object-cover" />
             ))}
           </div>
         </section>

@@ -22,36 +22,37 @@ function Home() {
 
   return (
     <main id="main">
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2 lg:py-16">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-2 lg:py-20">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">About us</p>
-          <h1 className="mt-2 font-display text-5xl leading-none sm:text-6xl">Victoria Kwao</h1>
-          <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-muted">Vickie's Glam Cosmetics</p>
-          <p className="mt-4 font-script text-4xl text-bright">Beauty at Its Best!</p>
-          <p className="mt-4 max-w-lg text-lg text-muted">
-            Victoria Kwao owns Vickie's Glam Cosmetics in Madina, Ashaley Botwe. She sells colour-changing lip gloss and the little pieces that finish a look.
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">The house</p>
+          <h1 className="mt-3 font-display text-6xl leading-[0.9] sm:text-7xl">Victoria Kwao</h1>
+          <p className="mt-4 font-script text-4xl text-primary">Beauty at Its Best</p>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink">
+            Founder of Vickie's Glam Cosmetics in Madina, Ashaley Botwe. Colour-changing lip gloss, and the pieces that finish a look, offered as affordable luxury.
           </p>
-          <p className="mt-3 max-w-lg text-muted">
-            To provide high-quality, affordable luxury beauty that enhances confidence and makes every customer feel beautiful, valued and confident.
+          <p className="mt-3 max-w-lg leading-relaxed text-muted">
+            Quality first. Every customer should leave feeling beautiful, valued, and confident.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/about" className={btnPrimary}>
-              Read about us
+              About the house
             </Link>
             <a href="#shop" className="inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-ink ring-1 ring-line">
               Continue to the shop
             </a>
           </div>
         </div>
-        <div>
+        <figure>
           <img
             src={imageUrl("/products/owner.jpg")}
-            alt="Victoria Kwao, owner of Vickie's Glam Cosmetics"
+            alt="Victoria Kwao, founder of Vickie's Glam Cosmetics"
             className="aspect-[4/5] w-full rounded-3xl object-cover ring-1 ring-line"
           />
-          <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-muted">Owner</p>
-          <p className="font-display text-3xl">Victoria Kwao</p>
-        </div>
+          <figcaption className="mt-3 flex items-baseline justify-between gap-3">
+            <span className="font-display text-2xl">Victoria Kwao</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Founder</span>
+          </figcaption>
+        </figure>
       </section>
 
       <section className="relative isolate min-h-[78vh] overflow-hidden" id="shop">
@@ -66,7 +67,7 @@ function Home() {
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-paper/80">Lip gloss and lip care</p>
             <p className="mt-4 font-script text-5xl text-bright">Beauty at its best.</p>
             <h1 className="mt-2 font-display text-5xl leading-none sm:text-7xl">
-              Lip gloss, <span className="text-[#f0c56e]">sold piece by piece.</span>
+              Lip gloss, <span className="italic">chosen piece by piece.</span>
             </h1>
             <p className="mt-5 max-w-md text-lg text-paper/85">
               Pink colour-changing gloss, clear gloss, liner, and the little glam extras. Order the exact piece, then pay with Mobile Money.
@@ -172,7 +173,7 @@ function Home() {
         </div>
         <div className="overflow-hidden rounded-3xl bg-ink">
           <video
-            className="aspect-[9/16] max-h-[36rem] w-full object-cover sm:aspect-video sm:max-h-none lg:aspect-[9/16]"
+            className="aspect-video w-full object-cover lg:aspect-[9/16] lg:max-h-[36rem]"
             controls
             playsInline
             preload="metadata"

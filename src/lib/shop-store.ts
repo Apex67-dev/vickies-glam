@@ -52,7 +52,7 @@ export type Settings = {
 export const defaultSettings: Settings = {
   whatsapp: "",
   momoNumber: "",
-  momoName: "Vickie's Glam",
+  momoName: "",
   accraFee: 20,
   outsideFee: 45,
 };
@@ -157,7 +157,9 @@ export function payoutFrom(settings: Settings) {
   return {
     whatsapp: settings.whatsapp.trim() || publishedShop.whatsapp,
     momoNumber: settings.momoNumber.trim() || publishedShop.momoNumber,
-    momoName: (settings.momoName.trim() || publishedShop.momoName).trim(),
+    momoName: (settings.momoName.trim() && settings.momoName.trim() !== "Vickie's Glam"
+      ? settings.momoName.trim()
+      : publishedShop.momoName),
     accraFee: Number.isFinite(settings.accraFee) && settings.accraFee >= 0 ? settings.accraFee : 0,
     outsideFee: Number.isFinite(settings.outsideFee) && settings.outsideFee >= 0 ? settings.outsideFee : 0,
   };

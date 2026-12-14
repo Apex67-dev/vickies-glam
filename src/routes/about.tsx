@@ -4,7 +4,7 @@ import { btnGhost, btnPrimary } from "@/components/ui";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About us \u00b7 Vickie's Glam" },
+      { title: "About us · Vickie's Glam" },
       {
         name: "description",
         content:

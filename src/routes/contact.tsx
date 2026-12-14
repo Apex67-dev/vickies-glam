@@ -150,7 +150,7 @@ function ContactPage() {
             </div>
             <div>
               <dt className="font-semibold">Pay</dt>
-              <dd className="text-muted">MTN MoMo, Telecel Cash, AirtelTigo, or in person when it is handed over.</dd>
+              <dd className="text-muted">Pay MoMo to 0547692549, name Victoria Kwao, or in person when it is handed over.</dd>
             </div>
             <div>
               <dt className="font-semibold">Orders</dt>

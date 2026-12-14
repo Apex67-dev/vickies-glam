@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { cedis, prettyPhone, whatsappDigits } from "@/lib/format";
-import { lineTitle, methodLabel, orderMessage, useHydrated, useShopStore } from "@/lib/shop-store";
+import { publishedShop } from "@/lib/shop-public";
+import { lineTitle, orderMessage, useHydrated, useShopStore } from "@/lib/shop-store";
 import { btnGhost, btnPrimary } from "@/components/ui";
 
 export const Route = createFileRoute("/order/$ref")({
@@ -74,23 +75,30 @@ function OrderPage() {
       </p>
 
       <section className="mt-6 rounded-3xl bg-blush p-5 sm:p-6">
-        <p className="text-sm font-semibold uppercase tracking-widest text-primary">You pay</p>
+        <p className="text-sm font-semibold uppercase tracking-widest text-primary">Pay MoMo</p>
         <p className="mt-1 font-display text-5xl tabular-nums">{cedis(order.total)}</p>
         {prepaid ? (
           wallet ? (
             <div className="mt-4 space-y-2 text-sm">
               <p>
-                Send <span className="font-semibold">{cedis(order.total)}</span> by {methodLabel(order.payment.method)} to
+                Send <span className="font-semibold">{cedis(order.total)}</span> to Victoria Kwao, Vickie's Glam Cosmetics.
               </p>
               <p className="font-display text-4xl text-ink">{wallet}</p>
               <p>
                 Name on the wallet: <span className="font-semibold">{order.payout.momoName}</span>
               </p>
               <p>
-                Put <span className="font-semibold">{order.ref}</span> in the reference so Vickie can match the alert.
+                Put <span className="font-semibold">{order.ref}</span> in the reference so she can match the alert.
               </p>
               <p>
-                This page never asks for your MoMo PIN. Approve the payment only in your MoMo app, or with the official short code. The name on the prompt must be {order.payout.momoName}, and the number must be {wallet}. If a chat tells you to pay a different number, do not send it.
+                This page never asks for your MoMo PIN. Approve the payment only in your MoMo app. The name on the prompt must be {order.payout.momoName}, and the number must be {wallet}.
+              </p>
+              <p>
+                Then email the reference to{" "}
+                <a className="font-semibold text-primary" href={`mailto:${publishedShop.email}?subject=${encodeURIComponent(`MoMo ${order.ref}`)}`}>
+                  {publishedShop.email}
+                </a>
+                .
               </p>
               {order.payment.payerPhone ? <p>Paying from {order.payment.payerPhone}.</p> : null}
             </div>

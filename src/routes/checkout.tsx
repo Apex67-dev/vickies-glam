@@ -200,7 +200,7 @@ function CheckoutPage() {
           {method && method !== "collection" ? (
             <p className="mt-3 text-sm text-muted">
               {payout.momoNumber
-                ? `You will send ${cedis(total)} to ${prettyPhone(payout.momoNumber)} (${payout.momoName}). The reference appears on the next screen.`
+                ? `Pay MoMo. Send ${cedis(total)} to ${prettyPhone(payout.momoNumber)}. The name is ${payout.momoName}, Vickie's Glam Cosmetics. The reference appears on the next screen.`
                 : "Vickie will confirm the wallet on the next screen if a number is not published yet. Your reference still ties the payment to this order."}
             </p>
           ) : null}

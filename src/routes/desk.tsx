@@ -61,7 +61,7 @@ function DeskPage() {
       ...draft,
       whatsapp: draft.whatsapp.trim(),
       momoNumber: draft.momoNumber.trim(),
-      momoName: draft.momoName.trim() || "Vickie's Glam",
+      momoName: draft.momoName.trim() || "Victoria Kwao",
       accraFee: Number.isFinite(accraFee) && accraFee >= 0 ? accraFee : 0,
       outsideFee: Number.isFinite(outsideFee) && outsideFee >= 0 ? outsideFee : 0,
     });

@@ -4,6 +4,8 @@ import { FilmReel } from "@/components/film-reel";
 import { GlossStudio } from "@/components/gloss-studio";
 import { ProductCard } from "@/components/product-card";
 import { btnPrimary } from "@/components/ui";
+import { publishedShop } from "@/lib/shop-public";
+import { prettyPhone } from "@/lib/format";
 import { categories, glossReasons, listSets, listSingles, type Category } from "@/lib/catalog";
 
 export const Route = createFileRoute("/")({
@@ -154,12 +156,13 @@ function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-10">
-        <h2 className="font-display text-4xl sm:text-5xl">How the money gets to Vickie</h2>
+        <p className="text-xs font-semibold uppercase tracking-widest text-primary">Victoria Kwao · Vickie's Glam Cosmetics</p>
+        <h2 className="mt-1 font-display text-4xl sm:text-5xl">How the money gets to Vickie</h2>
         <ol className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
             ["1", "Pick each piece", "Shade, scent and colour are chosen on that product's own page."],
             ["2", "Leave your name and number", "Say if you will pick up in Accra or want it delivered."],
-            ["3", "Send the total by MoMo", "You get a reference. Vickie matches it to the alert on her phone."],
+            ["3", "Pay MoMo", `Send the total to ${prettyPhone(publishedShop.momoNumber)}. The name on the wallet is Victoria Kwao.`],
           ].map(([step, title, body]) => (
             <li key={step} className="rounded-3xl bg-surface p-5 ring-1 ring-line">
               <p className="font-display text-3xl text-bright">{step}</p>
@@ -168,6 +171,27 @@ function Home() {
             </li>
           ))}
         </ol>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <article className="rounded-3xl bg-blush p-5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Payment details</p>
+            <h3 className="mt-2 font-display text-4xl">Pay MoMo</h3>
+            <p className="mt-3 font-display text-4xl tabular-nums">{prettyPhone(publishedShop.momoNumber)}</p>
+            <p className="mt-2 text-sm">
+              Name: <span className="font-semibold">Victoria Kwao</span>
+            </p>
+            <p className="text-sm text-muted">Vickie's Glam Cosmetics. Put your order reference on the transfer.</p>
+          </article>
+          <article className="rounded-3xl bg-surface p-5 ring-1 ring-line">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Email</p>
+            <h3 className="mt-2 font-display text-4xl">After you pay</h3>
+            <p className="mt-3 text-sm text-muted">
+              Email the reference to Victoria so she can match the MoMo alert on her phone.
+            </p>
+            <a className="mt-3 inline-flex text-sm font-semibold text-primary" href={`mailto:${publishedShop.email}`}>
+              {publishedShop.email}
+            </a>
+          </article>
+        </div>
       </section>
     </main>
   );

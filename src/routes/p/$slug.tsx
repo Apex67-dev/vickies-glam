@@ -84,7 +84,7 @@ function ProductView({ product }: { product: Product }) {
           <div className="order-2 overflow-hidden rounded-3xl bg-ink lg:order-1">
             <video
               key={product.video}
-              className="aspect-video max-h-80 w-full bg-ink object-cover sm:aspect-[9/16] sm:max-h-[40rem]"
+              className="aspect-video max-h-72 w-full bg-ink object-cover lg:aspect-[9/16] lg:max-h-[40rem]"
               controls
               playsInline
               preload="metadata"
@@ -119,7 +119,7 @@ function ProductView({ product }: { product: Product }) {
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">
             {product.kind === "single" ? "Individual piece" : "Package"}
           </p>
-          <h1 className="mt-2 font-display text-5xl leading-none sm:text-6xl">{product.name}</h1>
+          <h1 className="mt-2 font-display text-4xl leading-none sm:text-6xl">{product.name}</h1>
           <p className="mt-3 text-2xl font-bold tabular-nums text-primary">{cedis(unit)}</p>
           <p className="mt-3 max-w-md text-muted">{product.tagline}</p>
 
@@ -219,11 +219,11 @@ function ProductView({ product }: { product: Product }) {
             This order line · {qty} × {product.name}
             {variant ? ` · ${variant.name}` : ""} · <span className="font-semibold text-ink tabular-nums">{cedis(line)}</span>
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" className={btnPrimary} onClick={() => add(false)}>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <button type="button" className={`${btnPrimary} w-full sm:w-auto`} onClick={() => add(false)}>
               Add this piece
             </button>
-            <button type="button" className={btnGhost} onClick={() => add(true)}>
+            <button type="button" className={`${btnGhost} w-full sm:w-auto`} onClick={() => add(true)}>
               Buy now
             </button>
           </div>

@@ -110,11 +110,9 @@ export function ProductCard({ product }: { product: Product }) {
         ) : (
           <p className="line-clamp-2 text-sm text-muted">{product.tagline}</p>
         )}
-        <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-          <p className="text-sm font-bold tabular-nums text-ink">
-            {formatProductPrice(product)}
-          </p>
-          <button type="button" className={`${btnSmall} shrink-0`} onClick={add}>
+        <div className="mt-auto flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm font-bold tabular-nums text-ink">{formatProductPrice(product)}</p>
+          <button type="button" className={`${btnSmall} w-full sm:w-auto`} onClick={add}>
             {added ? "Added" : "Add"}
           </button>
         </div>

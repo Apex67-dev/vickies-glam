@@ -22,11 +22,11 @@ function Home() {
 
   return (
     <main id="main">
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-2 lg:py-20">
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-5 lg:grid-cols-2 lg:gap-10 lg:py-20">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">The house</p>
-          <h1 className="mt-3 font-display text-5xl leading-[0.95] sm:text-6xl">Vickie's Glam Cosmetics</h1>
-          <p className="mt-4 font-script text-4xl text-primary">Beauty at Its Best</p>
+          <h1 className="mt-3 font-display text-4xl leading-[0.95] sm:text-6xl">Vickie's Glam Cosmetics</h1>
+          <p className="mt-3 font-script text-4xl text-primary">Beauty at Its Best</p>
           <h2 className="mt-5 font-display text-2xl">Our mission</h2>
           <p className="mt-2 max-w-lg leading-relaxed text-ink">
             To provide high-quality, affordable luxury beauty products and accessories that enhance confidence, celebrate individuality, and make beauty accessible to everyone.
@@ -35,16 +35,16 @@ function Home() {
           <p className="mt-2 max-w-lg leading-relaxed text-muted">
             To become one of Ghana's leading and most trusted beauty brands, known for quality, innovation, affordability, and customer satisfaction.
           </p>
-          <p className="mt-4 text-sm font-semibold">
-            Instagram: @{publishedShop.instagram}
-            <span className="mx-2 text-muted">·</span>
-            Snapchat: {publishedShop.snapchat}
+          <p className="mt-4 flex flex-col gap-1 text-sm font-semibold sm:flex-row sm:items-center">
+            <span>Instagram: @{publishedShop.instagram}</span>
+            <span className="hidden text-muted sm:inline">·</span>
+            <span>Snapchat: {publishedShop.snapchat}</span>
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/about" className={btnPrimary}>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link to="/about" className={`${btnPrimary} w-full sm:w-auto`}>
               About the house
             </Link>
-            <a href="#shop" className="inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-ink ring-1 ring-line">
+            <a href="#shop" className="inline-flex h-12 w-full items-center justify-center rounded-full px-6 text-sm font-semibold text-ink ring-1 ring-line sm:w-auto">
               Continue to the shop
             </a>
           </div>
@@ -62,28 +62,28 @@ function Home() {
         </figure>
       </section>
 
-      <section className="relative isolate min-h-[78vh] overflow-hidden" id="shop">
+      <section className="relative isolate overflow-hidden sm:min-h-[78vh]" id="shop">
         <img
           src={imageUrl("/products/order-lips.jpg")}
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2a1220]/85 via-[#2a1220]/55 to-[#2a1220]/15" />
-        <div className="relative mx-auto flex min-h-[78vh] max-w-6xl items-center px-5 py-16">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2a1220]/88 via-[#2a1220]/62 to-[#2a1220]/30" />
+        <div className="relative mx-auto flex max-w-6xl items-center px-4 py-16 sm:min-h-[78vh] sm:px-5 sm:py-16">
           <div className="max-w-xl text-paper">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-paper/80">Lip gloss and lip care</p>
-            <p className="mt-4 font-script text-5xl text-bright">Beauty at its best.</p>
-            <h1 className="mt-2 font-display text-5xl leading-none sm:text-7xl">
+            <p className="mt-3 font-script text-4xl text-bright sm:text-5xl">Beauty at its best.</p>
+            <h1 className="mt-2 font-display text-4xl leading-none sm:text-6xl">
               Lip gloss, <span className="italic">chosen piece by piece.</span>
             </h1>
             <p className="mt-5 max-w-md text-lg text-paper/85">
               Pink colour-changing gloss, clear gloss, liner, and the little glam extras. Order the exact piece, then pay with Mobile Money.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link to="/shop" className={btnPrimary}>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link to="/shop" className={`${btnPrimary} w-full sm:w-auto`}>
                 Shop the pieces
               </Link>
-              <Link to="/p/$slug" params={{ slug: "pink-lipgloss" }} className="inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-paper ring-1 ring-paper/50 hover:bg-paper/10">
+              <Link to="/p/$slug" params={{ slug: "pink-lipgloss" }} className="inline-flex h-12 w-full items-center justify-center rounded-full px-6 text-sm font-semibold text-paper ring-1 ring-paper/50 hover:bg-paper/10 sm:w-auto">
                 Colour changing gloss
               </Link>
             </div>
@@ -91,15 +91,12 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-8" id="pieces">
-        <div className="mb-6 flex items-end justify-between gap-4">
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-5" id="pieces">
+        <div className="mb-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">Price list</p>
-            <h2 className="mt-1 font-display text-4xl sm:text-5xl">Pick a piece, then a shade</h2>
+            <h2 className="mt-1 font-display text-3xl sm:text-5xl">Pick a piece, then a shade</h2>
           </div>
-          <Link to="/shop" className="hidden text-sm font-semibold text-primary sm:inline">
-            All pieces
-          </Link>
         </div>
         <div className="mb-5 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter pieces">
           {([{ id: "all", label: "All" }, ...categories.filter((item) => item.id !== "set")] as const).map((item) => {
@@ -132,7 +129,7 @@ function Home() {
 
       <section className="mx-auto max-w-6xl px-5 py-10" id="look">
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Pink colour changing gloss</p>
-        <h2 className="mt-1 font-display text-4xl sm:text-5xl">The colour shifts on the lip</h2>
+        <h2 className="mt-1 font-display text-3xl sm:text-5xl">The colour shifts on the lip</h2>
         <p className="mt-3 max-w-xl text-muted">
           Pink colour changing gloss, caught as the colour moves. One tube, GHC 35.
         </p>
@@ -154,7 +151,7 @@ function Home() {
       <section className="mx-auto grid max-w-6xl gap-8 px-5 py-8 lg:grid-cols-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Why this gloss</p>
-          <h2 className="mt-2 font-display text-4xl sm:text-5xl">Made to be worn, not just seen</h2>
+          <h2 className="mt-2 font-display text-3xl sm:text-5xl">Made to be worn, not just seen</h2>
           <div className="mt-5 grid gap-2">
             {glossReasons.map((item) => {
               const selected = item.id === reason;
@@ -195,7 +192,7 @@ function Home() {
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">Package price list</p>
-            <h2 className="mt-1 font-display text-4xl sm:text-5xl">Pick a set</h2>
+            <h2 className="mt-1 font-display text-3xl sm:text-5xl">Pick a set</h2>
           </div>
           <Link to="/packages" className="text-sm font-semibold text-primary">
             All sets
@@ -210,7 +207,7 @@ function Home() {
 
       <section className="mx-auto max-w-6xl px-5 py-10">
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Vickie's Glam Cosmetics</p>
-        <h2 className="mt-1 font-display text-4xl uppercase sm:text-5xl">Payment details</h2>
+        <h2 className="mt-1 font-display text-3xl uppercase leading-tight sm:text-5xl">Payment details</h2>
         <p className="mt-3 text-sm font-semibold uppercase tracking-wide">Strictly payment before delivery</p>
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
           <article className="rounded-3xl bg-blush p-6">

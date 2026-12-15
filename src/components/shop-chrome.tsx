@@ -29,12 +29,12 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center gap-4 px-4 sm:px-5">
-        <Link to="/" className="mr-auto flex items-center gap-3" aria-label="Vickie's Glam Cosmetics, home">
-          <img src={imageUrl("/mark.png")} alt="" className="h-11 w-auto" />
-          <span className="flex flex-col">
-            <span className="font-display text-[1.7rem] leading-none tracking-tight">Vickie's Glam</span>
-            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-muted">Cosmetics</span>
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:h-[4.5rem] sm:gap-4 sm:px-5">
+        <Link to="/" className="mr-auto flex min-w-0 items-center gap-2 sm:gap-3" aria-label="Vickie's Glam Cosmetics, home">
+          <img src={imageUrl("/mark.png")} alt="" className="h-9 w-auto shrink-0 sm:h-11" />
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate font-display text-2xl leading-none tracking-tight sm:text-[1.7rem]">Vickie's Glam</span>
+            <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted sm:mt-1 sm:text-[10px] sm:tracking-[0.28em]">Cosmetics</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Shop">
@@ -101,7 +101,7 @@ export function SiteFooter() {
           <p className="mt-2 text-sm text-muted">Cosmetics · {publishedShop.location}</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">Beauty at Its Best. Lip gloss and finishing pieces, priced in Ghana cedis.</p>
         </div>
-        <div className="grid gap-6 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-muted">Shop</p>
             <div className="mt-2 flex flex-col gap-2 text-sm font-semibold">
@@ -124,13 +124,13 @@ export function SiteFooter() {
               </Link>
             </div>
           </div>
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <p className="text-xs font-semibold uppercase tracking-widest text-muted">Reach us</p>
             <div className="mt-2 flex flex-col gap-2 text-sm">
               {shopLinks().map((item) => (
                 <a
                   key={item.id}
-                  className="font-semibold break-all text-ink"
+                  className="font-semibold break-words text-ink"
                   href={item.href}
                   aria-label={item.id === "phone" ? `Call ${item.label}` : `${item.title} ${item.label}`}
                   {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

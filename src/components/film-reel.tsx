@@ -12,16 +12,16 @@ export function FilmReel() {
   if (!active?.video) return null;
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-8" id="films">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-5" id="films">
       <p className="text-xs font-semibold uppercase tracking-widest text-primary">Watch the set</p>
-      <h2 className="mt-1 font-display text-4xl sm:text-5xl">Vickie's Glam Cosmetics lip combo set</h2>
+      <h2 className="mt-1 font-display text-3xl leading-tight sm:text-5xl">Vickie's Glam Cosmetics lip combo set</h2>
       <p className="mt-2 text-lg font-semibold tabular-nums">{cedis(comboPrice)}</p>
       <p className="mt-2 max-w-xl text-sm text-muted">Watch the video, then open the set if you want it.</p>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,20rem)_1fr]">
         <div className="overflow-hidden rounded-3xl bg-ink">
           <video
             key={active.video}
-            className="aspect-video w-full object-cover sm:aspect-[9/16] sm:max-h-[36rem]"
+            className="aspect-video w-full object-cover lg:aspect-[9/16] lg:max-h-[36rem]"
             controls
             playsInline
             preload="metadata"

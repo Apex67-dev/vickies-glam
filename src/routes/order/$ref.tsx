@@ -74,12 +74,13 @@ function OrderPage() {
       </p>
 
       <section className="mt-6 rounded-3xl bg-blush p-5 sm:p-6">
-        <p className="text-sm font-semibold uppercase tracking-widest text-primary">Pay MoMo</p>
+        <p className="text-sm font-semibold uppercase tracking-widest text-primary">Payment details</p>
         <p className="mt-1 font-display text-5xl tabular-nums">{cedis(order.total)}</p>
         {wallet ? (
           <div className="mt-4 space-y-2 text-sm">
+            <p className="font-semibold uppercase tracking-wide">Mobile Money</p>
             <p>
-              Send <span className="font-semibold">{cedis(order.total)}</span> to Victoria Kwao, Vickie's Glam Cosmetics.
+              Transfer <span className="font-semibold">{cedis(order.total)}</span> to Victoria Kwao, Vickie's Glam Cosmetics.
             </p>
             <p className="font-display text-4xl text-ink">{wallet}</p>
             <p>

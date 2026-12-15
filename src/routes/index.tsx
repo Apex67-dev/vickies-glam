@@ -209,43 +209,57 @@ function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-10">
-        <p className="text-xs font-semibold uppercase tracking-widest text-primary">Victoria Kwao · Vickie's Glam Cosmetics</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-primary">Vickie's Glam Cosmetics</p>
         <h2 className="mt-1 font-display text-4xl uppercase sm:text-5xl">Payment details</h2>
         <p className="mt-3 text-sm font-semibold uppercase tracking-wide">Strictly payment before delivery</p>
-        <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-          {[
-            ["1", "Pick each piece", "Shade, scent and colour are chosen on that product's own page."],
-            ["2", "Pay MoMo", `Send the total to ${prettyPhone(publishedShop.momoNumber)}. The name on the wallet is Victoria Kwao.`],
-            ["3", "Confirm the payment", "Confirm after the MoMo app shows the right name and number. Victoria matches the alert before the order is prepared."],
-          ].map(([step, title, body]) => (
-            <li key={step} className="rounded-3xl bg-surface p-5 ring-1 ring-line">
-              <p className="font-display text-3xl text-bright">{step}</p>
-              <p className="mt-2 font-semibold">{title}</p>
-              <p className="mt-1 text-sm text-muted">{body}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <article className="rounded-3xl bg-blush p-5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Payment details</p>
-            <h3 className="mt-2 font-display text-4xl">Pay MoMo</h3>
-            <p className="mt-3 font-display text-4xl tabular-nums">{prettyPhone(publishedShop.momoNumber)}</p>
-            <p className="mt-2 text-sm">
-              Name: <span className="font-semibold">Victoria Kwao</span>
-            </p>
-            <p className="text-sm text-muted">Vickie's Glam Cosmetics. Put your order reference on the transfer.</p>
+        <div className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+          <article className="rounded-3xl bg-blush p-6">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Payment method</p>
+            <h3 className="mt-2 font-display text-4xl">Mobile Money</h3>
+            <p className="mt-2 text-sm text-muted">MTN MoMo, Telecel Cash, and AirtelTigo Money are accepted.</p>
+            <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-widest text-muted">Account name</dt>
+                <dd className="mt-1 font-semibold">Victoria Kwao</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-widest text-muted">Business</dt>
+                <dd className="mt-1 font-semibold">Vickie's Glam Cosmetics</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-xs font-semibold uppercase tracking-widest text-muted">Mobile Money number</dt>
+                <dd className="mt-1 font-display text-4xl tabular-nums">{prettyPhone(publishedShop.momoNumber)}</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-xs font-semibold uppercase tracking-widest text-muted">Reference</dt>
+                <dd className="mt-1 text-sm">Enter your order reference on the transfer. The order is prepared only after the payment is confirmed.</dd>
+              </div>
+            </dl>
           </article>
-          <article className="rounded-3xl bg-surface p-5 ring-1 ring-line">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Email</p>
-            <h3 className="mt-2 font-display text-4xl">After you pay</h3>
-            <p className="mt-3 text-sm text-muted">
-              Email the reference to Victoria so she can match the MoMo alert on her phone.
-            </p>
-            <a className="mt-3 inline-flex text-sm font-semibold text-primary" href={`mailto:${publishedShop.email}`}>
-              {publishedShop.email}
-            </a>
-          </article>
+          <ol className="grid gap-3">
+            {[
+              ["1", "Place the order", "Select each piece, shade, and quantity. Your reference is issued with the order."],
+              ["2", "Transfer the total", "Pay the exact amount by Mobile Money to the account shown."],
+              ["3", "Confirmation", "Victoria confirms the alert. Delivery follows only after payment."],
+            ].map(([step, title, body]) => (
+              <li key={step} className="rounded-3xl bg-surface p-5 ring-1 ring-line">
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary">Step {step}</p>
+                <p className="mt-1 font-semibold">{title}</p>
+                <p className="mt-1 text-sm text-muted">{body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
+        <article className="mt-4 rounded-3xl bg-surface p-5 ring-1 ring-line">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Payment notice</p>
+          <p className="mt-2 text-sm text-muted">
+            Send the order reference to{" "}
+            <a className="font-semibold text-primary" href={`mailto:${publishedShop.email}`}>
+              {publishedShop.email}
+            </a>{" "}
+            after you pay, so the transfer can be matched. This page does not collect a Mobile Money PIN.
+          </p>
+        </article>
       </section>
     </main>
   );

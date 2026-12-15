@@ -145,11 +145,11 @@ function CheckoutPage() {
         </fieldset>
 
         <p className="text-sm text-muted">
-          Pay by Mobile Money, then send the order by WhatsApp or email. Victoria confirms the payment before the order is prepared.
+          Payment is by Mobile Money. The order is prepared only after the transfer is confirmed.
         </p>
 
         <fieldset>
-          <legend className="font-display text-3xl">How you will pay</legend>
+          <legend className="font-display text-3xl">Payment method</legend>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {payMethods.map((item) => {
               const selected = method === item.id;
@@ -174,7 +174,7 @@ function CheckoutPage() {
           {errors.method ? <p className="mt-2 text-sm font-semibold text-primary">{errors.method}</p> : null}
           {method ? (
             <label className="mt-4 block text-sm font-semibold" htmlFor="payer">
-              MoMo number you will send from
+              The number you are paying from
               <input
                 id="payer"
                 value={payerPhone}
@@ -189,7 +189,7 @@ function CheckoutPage() {
           {method ? (
             <p className="mt-3 text-sm text-muted">
               {payout.momoNumber
-                ? `Pay MoMo. Send ${cedis(total)} to ${prettyPhone(payout.momoNumber)}. The name is ${payout.momoName}, Vickie's Glam Cosmetics. The reference appears on the next screen.`
+                ? `Transfer ${cedis(total)} by Mobile Money to ${prettyPhone(payout.momoNumber)}, ${payout.momoName}, Vickie's Glam Cosmetics. Your order reference is shown on the next screen. Enter it on the transfer.`
                 : "Vickie will confirm the wallet on the next screen if a number is not published yet. Your reference still ties the payment to this order."}
             </p>
           ) : null}

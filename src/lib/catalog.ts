@@ -437,9 +437,9 @@ export const areas = [
 export type Area = (typeof areas)[number];
 
 export const payMethods = [
-  { id: "mtn", label: "MTN MoMo", hint: "You send it from your MTN wallet" },
-  { id: "telecel", label: "Telecel Cash", hint: "You send it from Telecel" },
-  { id: "at", label: "AirtelTigo Money", hint: "You send it from AirtelTigo" },
+  { id: "mtn", label: "MTN Mobile Money", hint: "Transfer from an MTN MoMo wallet" },
+  { id: "telecel", label: "Telecel Cash", hint: "Transfer from a Telecel Cash wallet" },
+  { id: "at", label: "AirtelTigo Money", hint: "Transfer from an AirtelTigo wallet" },
 ] as const;
 
 export type PayMethod = (typeof payMethods)[number]["id"];

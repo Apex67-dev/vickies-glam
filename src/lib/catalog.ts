@@ -287,7 +287,7 @@ export const products: Product[] = [
   },
   {
     slug: "vickies-set",
-    name: "Vickie's set",
+    name: "Lip combo set",
     price: 100,
     category: "set",
     kind: "set",

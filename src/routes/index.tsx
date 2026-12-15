@@ -192,13 +192,13 @@ function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-8">
-        <div className="mb-6 flex items-end justify-between gap-4">
+        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">Package price list</p>
-            <h2 className="mt-1 font-display text-4xl sm:text-5xl">Or a set, if you want the lot</h2>
+            <h2 className="mt-1 font-display text-4xl sm:text-5xl">Pick a set</h2>
           </div>
           <Link to="/packages" className="text-sm font-semibold text-primary">
-            Sets
+            All sets
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">

@@ -210,7 +210,8 @@ function Home() {
 
       <section className="mx-auto max-w-6xl px-5 py-10">
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Victoria Kwao · Vickie's Glam Cosmetics</p>
-        <h2 className="mt-1 font-display text-4xl sm:text-5xl">How the money gets to Vickie</h2>
+        <h2 className="mt-1 font-display text-4xl uppercase sm:text-5xl">Payment details</h2>
+        <p className="mt-3 text-sm font-semibold uppercase tracking-wide">Strictly payment before delivery</p>
         <ol className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
             ["1", "Pick each piece", "Shade, scent and colour are chosen on that product's own page."],

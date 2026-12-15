@@ -117,7 +117,7 @@ export const products: Product[] = [
     kind: "single",
     tagline: "A small tube. Clear, coral or rose.",
     story:
-      "The baby gloss from the new film, one tube at GHC 35.00. Pick clear, coral or rose \u2014 that shade is the only one in the order. Soft shine, easy to carry.",
+      "The baby gloss from the new film, one tube at GHC 35.00. Pick clear, coral or rose — that shade is the only one in the order. Soft shine, easy to carry.",
     image: "/products/baby-gloss.jpg",
     imageAlt: "Three baby gloss tubes, clear, coral and rose, on grey cloth",
     video: "/films/baby-gloss.mp4",
@@ -137,7 +137,7 @@ export const products: Product[] = [
     kind: "single",
     tagline: "A fuller look, purple or clear shimmer.",
     story:
-      "One filler gloss, GHC 35.00. Purple glitter or a clear silver shimmer. It is the plumping gloss in the film \u2014 shine through the middle of the lip. You choose the tube.",
+      "One filler gloss, GHC 35.00. Purple glitter or a clear silver shimmer. It is the plumping gloss in the film — shine through the middle of the lip. You choose the tube.",
     image: "/products/filler-gloss.jpg",
     imageAlt: "A purple filler gloss with the applicator wand",
     video: "/films/filler-gloss.mp4",
@@ -214,7 +214,7 @@ export const products: Product[] = [
     kind: "single",
     tagline: "One pencil. Pick the shade.",
     story:
-      "Each liner is its own order at GHC 10.00. Choose the colour you want. If you need a second shade, add it again from this page \u2014 it becomes another line in your bag, not a mixed pack.",
+      "Each liner is its own order at GHC 10.00. Choose the colour you want. If you need a second shade, add it again from this page — it becomes another line in your bag, not a mixed pack.",
     image: "/products/liner.jpg",
     imageAlt: "Lip liner pencils in nude, rose, berry, red and plum",
     variantLabel: "Shade",
@@ -275,7 +275,7 @@ export const products: Product[] = [
     kind: "single",
     tagline: "Black or hot pink. Your pick.",
     story:
-      "One claw clip, GHC 15.00. The two colours are separate pieces \u2014 choose here so you are not sent the other one.",
+      "One claw clip, GHC 15.00. The two colours are separate pieces — choose here so you are not sent the other one.",
     image: "/products/clips.jpg",
     imageAlt: "A hot pink claw clip beside a black claw clip",
     variantLabel: "Colour",
@@ -334,7 +334,7 @@ export const products: Product[] = [
     kind: "set",
     tagline: "Wrapped. GHC 250.00 to 400.00.",
     story:
-      "The birthday package runs GHC 250.00 to 400.00. Pick the size on this page \u2014 Sweet, Signature or Luxe \u2014 and add the name for the card. It is gift-wrapped before it leaves.",
+      "The birthday package runs GHC 250.00 to 400.00. Pick the size on this page — Sweet, Signature or Luxe — and add the name for the card. It is gift-wrapped before it leaves.",
     image: "/products/birthday.jpg",
     imageAlt: "Gift boxes tied with a magenta ribbon",
     variantLabel: "Size",
@@ -371,7 +371,7 @@ export function priceBounds(product: Product) {
 export function formatProductPrice(product: Product) {
   const { min, max } = priceBounds(product);
   if (min === max) return `GHC ${min.toFixed(2)}`;
-  return `GHC ${min.toFixed(2)} \u2013 ${max.toFixed(2)}`;
+  return `GHC ${min.toFixed(2)} – ${max.toFixed(2)}`;
 }
 
 export function resolvePrice(product: Product, variantId: string) {

@@ -27,11 +27,18 @@ function Home() {
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">The house</p>
           <h1 className="mt-3 font-display text-6xl leading-[0.9] sm:text-7xl">Victoria Kwao</h1>
           <p className="mt-4 font-script text-4xl text-primary">Beauty at Its Best</p>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink">
-            Founder of Vickie's Glam Cosmetics in Madina, Ashaley Botwe. Colour-changing lip gloss, and the pieces that finish a look, offered as affordable luxury.
+          <h2 className="mt-5 font-display text-2xl">Our mission</h2>
+          <p className="mt-2 max-w-lg leading-relaxed text-ink">
+            To provide high-quality, affordable luxury beauty products and accessories that enhance confidence, celebrate individuality, and make beauty accessible to everyone.
           </p>
-          <p className="mt-3 max-w-lg leading-relaxed text-muted">
-            Quality first. Every customer should leave feeling beautiful, valued, and confident.
+          <h2 className="mt-4 font-display text-2xl">Our vision</h2>
+          <p className="mt-2 max-w-lg leading-relaxed text-muted">
+            To become one of Ghana's leading and most trusted beauty brands, known for quality, innovation, affordability, and customer satisfaction.
+          </p>
+          <p className="mt-4 text-sm font-semibold">
+            Instagram: @{publishedShop.instagram}
+            <span className="mx-2 text-muted">·</span>
+            Snapchat: {publishedShop.snapchat}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/about" className={btnPrimary}>

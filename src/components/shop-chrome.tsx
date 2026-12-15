@@ -135,8 +135,8 @@ export function SiteFooter() {
                   aria-label={item.id === "phone" ? `Call ${item.label}` : `${item.title} ${item.label}`}
                   {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 >
-                  {item.id === "phone" || item.id === "whatsapp" ? item.title : item.label}
-                  {item.id === "phone" ? ` ${item.label}` : ""}
+                  {item.title}
+                  {item.id === "phone" || item.id === "instagram" || item.id === "snapchat" ? ` ${item.label}` : ""}
                 </a>
               ))}
             </div>

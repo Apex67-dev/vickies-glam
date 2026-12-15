@@ -268,6 +268,18 @@ export function receiptMailto(order: ShopOrder) {
   return `mailto:${to}?${params.toString()}`;
 }
 
+export function receiptGmail(order: ShopOrder) {
+  const to = order.customer.email || publishedShop.email;
+  const params = new URLSearchParams();
+  params.set("view", "cm");
+  params.set("fs", "1");
+  params.set("to", to);
+  params.set("su", receiptSubject(order));
+  params.set("body", receiptText(order));
+  if (order.customer.email && order.customer.email !== publishedShop.email) params.set("cc", publishedShop.email);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
 export function methodLabel(method: PayMethod) {
   if (method === "mtn") return "MTN MoMo";
   if (method === "telecel") return "Telecel Cash";

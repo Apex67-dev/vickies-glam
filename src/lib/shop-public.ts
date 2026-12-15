@@ -14,7 +14,7 @@ export const publishedShop = {
 };
 
 export type ShopLink = {
-  id: "phone" | "whatsapp" | "email" | "instagram" | "snapchat";
+  id: "phone" | "whatsapp" | "gmail" | "email" | "instagram" | "snapchat";
   title: string;
   label: string;
   href: string;
@@ -40,6 +40,13 @@ export function shopLinks(): ShopLink[] {
       title: "WhatsApp",
       label: "Message the shop",
       href: `https://wa.me/${wa}?text=${hello}`,
+      external: true,
+    },
+    {
+      id: "gmail",
+      title: "Gmail",
+      label: publishedShop.email,
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(publishedShop.email)}`,
       external: true,
     },
     {

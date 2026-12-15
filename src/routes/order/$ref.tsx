@@ -3,7 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { cedis, prettyPhone, whatsappDigits } from "@/lib/format";
 import { publishedShop } from "@/lib/shop-public";
-import { lineTitle, orderMessage, receiptMailto, useHydrated, useShopStore } from "@/lib/shop-store";
+import { lineTitle, orderMessage, receiptGmail, receiptMailto, useHydrated, useShopStore } from "@/lib/shop-store";
 import { btnGhost, btnPrimary } from "@/components/ui";
 
 export const Route = createFileRoute("/order/$ref")({
@@ -117,6 +117,9 @@ function OrderPage() {
               {copied ? "Copied" : "WhatsApp"}
             </button>
           )}
+          <a className={btnPrimary} href={receiptGmail(order)} target="_blank" rel="noreferrer">
+            Gmail
+          </a>
           <a className={btnPrimary} href={receiptMailto(order)}>
             Email
           </a>

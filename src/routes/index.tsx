@@ -250,7 +250,7 @@ function Home() {
         <article className="mt-4 rounded-3xl bg-surface p-5 ring-1 ring-line">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Payment notice</p>
           <p className="mt-2 text-sm text-muted">
-            Send the order reference to{" "}
+            Send the order reference by Gmail or email to{" "}
             <a className="font-semibold text-primary" href={`mailto:${publishedShop.email}`}>
               {publishedShop.email}
             </a>{" "}

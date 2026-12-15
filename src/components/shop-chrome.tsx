@@ -136,7 +136,7 @@ export function SiteFooter() {
                   {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 >
                   {item.title}
-                  {item.id === "phone" || item.id === "instagram" || item.id === "snapchat" ? ` ${item.label}` : ""}
+                  {item.id === "phone" || item.id === "gmail" || item.id === "email" || item.id === "instagram" || item.id === "snapchat" ? ` ${item.label}` : ""}
                 </a>
               ))}
             </div>

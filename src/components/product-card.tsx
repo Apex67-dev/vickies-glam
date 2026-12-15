@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { categoryLabel, formatProductPrice, type Product } from "@/lib/catalog";
-import { cedis } from "@/lib/format";
 import { useShopStore } from "@/lib/shop-store";
 import { btnSmall } from "@/components/ui";
 
@@ -113,7 +112,7 @@ export function ProductCard({ product }: { product: Product }) {
         )}
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
           <p className="text-sm font-bold tabular-nums text-ink">
-            {variant ? cedis(price) : formatProductPrice(product)}
+            {formatProductPrice(product)}
           </p>
           <button type="button" className={`${btnSmall} shrink-0`} onClick={add}>
             {added ? "Added" : "Add"}

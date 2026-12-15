@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { products } from "@/lib/catalog";
+import { cedis } from "@/lib/format";
 
 const films = products.filter((product) => product.video);
+const comboPrice = 100;
 
 export function FilmReel() {
   const [slug, setSlug] = useState(films[0]?.slug ?? "");
@@ -11,13 +13,10 @@ export function FilmReel() {
 
   return (
     <section className="mx-auto max-w-6xl px-5 py-8" id="films">
-      <p className="text-xs font-semibold uppercase tracking-widest text-primary">Watch a shade</p>
-      <h2 className="mt-1 font-display text-4xl sm:text-5xl">See the colour, then order that shade</h2>
-      <ol className="mt-3 max-w-xl list-decimal space-y-1 pl-5 text-sm text-muted">
-        <li>Press play. Each clip opens with the name, the shades, and the price.</li>
-        <li>Tap a picture below to switch film.</li>
-        <li>Open the product and tap one shade. Only that shade is added to the bag.</li>
-      </ol>
+      <p className="text-xs font-semibold uppercase tracking-widest text-primary">Watch the set</p>
+      <h2 className="mt-1 font-display text-4xl sm:text-5xl">Vickie's Glam Cosmetics lip combo set</h2>
+      <p className="mt-2 text-lg font-semibold tabular-nums">{cedis(comboPrice)}</p>
+      <p className="mt-2 max-w-xl text-sm text-muted">Watch the video, then open the set if you want it.</p>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,20rem)_1fr]">
         <div className="overflow-hidden rounded-3xl bg-ink">
           <video
@@ -55,8 +54,8 @@ export function FilmReel() {
               );
             })}
           </div>
-          <Link to="/p/$slug" params={{ slug: active.slug }} className="mt-5 inline-flex text-sm font-semibold text-primary">
-            Pick a shade of {active.name}
+          <Link to="/p/$slug" params={{ slug: "vickies-set" }} className="mt-5 inline-flex text-sm font-semibold text-primary">
+            Order the lip combo set · {cedis(comboPrice)}
           </Link>
         </div>
       </div>

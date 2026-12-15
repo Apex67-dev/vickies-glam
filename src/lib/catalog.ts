@@ -132,12 +132,12 @@ export const products: Product[] = [
   {
     slug: "filler-gloss",
     name: "Filler gloss",
-    price: 35,
+    price: 40,
     category: "gloss",
     kind: "single",
     tagline: "A fuller look, purple or clear shimmer.",
     story:
-      "One filler gloss, GHC 35.00. Purple glitter or a clear silver shimmer. It is the plumping gloss in the film — shine through the middle of the lip. You choose the tube.",
+      "One filler gloss, GHC 40.00. Purple glitter or a clear silver shimmer. It is the plumping gloss in the film — shine through the middle of the lip. You choose the tube.",
     image: "/products/filler-gloss.jpg",
     imageAlt: "A purple filler gloss with the applicator wand",
     video: "/films/filler-gloss.mp4",

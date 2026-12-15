@@ -28,8 +28,7 @@ function AboutPage() {
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2 lg:py-16">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">About us</p>
-          <h1 className="mt-2 font-display text-5xl leading-none sm:text-6xl">Victoria Kwao</h1>
-          <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-muted">Vickie's Glam Cosmetics</p>
+          <h1 className="mt-2 font-display text-5xl leading-none sm:text-6xl">Vickie's Glam Cosmetics</h1>
           <p className="mt-4 font-script text-4xl text-bright">Beauty at Its Best!</p>
           <p className="mt-4 max-w-lg text-lg text-muted">
             Victoria Kwao is the owner of Vickie's Glam Cosmetics. From Madina, Ashaley Botwe she sells colour-changing lip gloss and the little pieces that finish a look: clear gloss, liner, hair bands, claw clips, hand cream, and a few sets.

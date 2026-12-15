@@ -25,7 +25,7 @@ function Home() {
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-2 lg:py-20">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">The house</p>
-          <h1 className="mt-3 font-display text-6xl leading-[0.9] sm:text-7xl">Victoria Kwao</h1>
+          <h1 className="mt-3 font-display text-5xl leading-[0.95] sm:text-6xl">Vickie's Glam Cosmetics</h1>
           <p className="mt-4 font-script text-4xl text-primary">Beauty at Its Best</p>
           <h2 className="mt-5 font-display text-2xl">Our mission</h2>
           <p className="mt-2 max-w-lg leading-relaxed text-ink">
